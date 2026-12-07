@@ -17,8 +17,8 @@ const DATA = process.env.BIODB_DATA ? resolve(process.env.BIODB_DATA) : join(ROO
 const EPMC = join(DATA, 'fetched', 'europepmc');
 const API = 'https://www.ebi.ac.uk/europepmc/webservices/rest';
 // 원천별 예의 (동작 표): 요청 사이 최소 간격. 우리 쪽 개수를 늘려도 상대 제한이 상한이다 (§4.3 개수 규칙)
-const POLITE_MS = { europepmc: 350, brenda: 1000, uniprot: 400 };
-const SEARCH_DIR = join(DATA, 'fetched', 'search'), UNIKIN_DIR = join(DATA, 'fetched', 'uniprot-kinetics');
+const POLITE_MS = { europepmc: 350, brenda: 1000, uniprot: 400, openalex: 150 };
+const SEARCH_DIR = join(DATA, 'fetched', 'search'), UNIKIN_DIR = join(DATA, 'fetched', 'uniprot-kinetics'), OA_DIR = join(DATA, 'fetched', 'openalex');
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 const last = {};
 async function polite(src) { const wait = (last[src] || 0) + POLITE_MS[src] - Date.now(); if (wait > 0) await new Promise((r) => setTimeout(r, wait)); last[src] = Date.now(); }
@@ -108,6 +108,26 @@ const tools = [
       const rows = KS.parseUniprotKinetics(JSON.parse(readFileSync(file, 'utf8')));
       const line = (x) => x.kind === 'kcat_note' ? `  ${x.accession} ${x.gene || ''} kcat 문장 · PMID ${x.pmids.join(',') || '없음'} · ${x.text.slice(0, 100)}` : `  ${x.accession} ${x.gene || ''} ${x.kind} ${x.value} ${x.unit} · ${x.substrate || x.condition || '?'} · PMID ${x.pmids.join(',') || '없음'}`;
       return { text: [`UniProt 사람 검토됨 · 속도 상수 ${rows.length} 줄 (후보 — 근거 PMID 원문 확인 전에는 값으로 쓰지 않음)`, ...rows.slice(0, 60).map(line), `수신함 ${relp(file)} (sha256 ${(r.log.sha256 || '').slice(0, 12)}…, 받기 기록 #${r.log.seq}${r.log.cached ? ' · 이미 있음' : ''})`].join('\n'), data: { rows, inbox: relp(file), sha256: r.log.sha256, log_seq: r.log.seq } }; } },
+  { name: 'openalex_work', roles: W, description: 'OpenAlex 에서 논문 하나(PMID · DOI · PMCID 중 정확히 하나)의 식별자 묶음 · 철회 여부 · 무료 전문 링크 · 인용 수를 받는다. 물은 식별자와 돌아온 식별자가 어긋나면 mismatch 로 알린다(고치지 않음). 응답 원본은 수신함 data/fetched/openalex/ 에 받기 기록과 함께. 링크는 읽을 곳 후보 — 받기는 fetch_fulltext 의 공개 전문 규칙 그대로', inputSchema: { type: 'object', properties: { pmid: { type: 'string' }, doi: { type: 'string' }, pmcid: { type: 'string' }, refetch: { type: 'boolean' } } },
+    run: async (a) => { const asked = { pmid: a.pmid, doi: a.doi, pmcid: a.pmcid }, url = KS.openalexWorkUrl(asked), file = join(OA_DIR, `WORK-${sha(url).slice(0, 16)}.json`);
+      const r = await get(file, url, a.refetch, 'openalex', OA_DIR);
+      if (!r.ok && /\b404\b/.test(r.error || '')) return { text: `OpenAlex 에 기록 없음 (${Object.entries(asked).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join('')}) — 받기 기록 #${r.log.seq}. 없다는 것이 논문이 없다는 뜻은 아님`, data: { found: false, log_seq: r.log.seq } };
+      if (!r.ok) return { text: `OpenAlex 받기 실패 (${r.error || '형식'}) — 받기 기록 #${r.log.seq}`, isError: true };
+      const w = KS.parseOpenalexWork(JSON.parse(readFileSync(file, 'utf8')), asked);
+      if (!w) return { text: `OpenAlex 응답 형식이 아님 — 받기 기록 #${r.log.seq}`, isError: true };
+      return { text: [`${w.openalex} · ${w.year || '?'} · ${w.title.slice(0, 100)}`, `  PMID ${w.pmid || '없음'} · DOI ${w.doi || '없음'} · ${w.pmcid || 'PMC 없음'} · 인용 ${w.cited_by_count ?? '?'}`,
+        `  ${w.retracted ? '⚠ 철회된 논문 — 근거로 쓰지 않는다' : '철회 표시 없음'} · ${w.is_oa ? `무료 전문(${w.oa_status}) ${w.oa_url || '링크 없음'}` : '무료 전문 없음'}`,
+        ...(w.mismatch.length ? [`  ⚠ 식별자 어긋남: ${w.mismatch.join(' · ')} — 어느 쪽이 맞는지 원문으로 확인`] : []),
+        `  수신함 ${relp(file)} (sha256 ${(r.log.sha256 || '').slice(0, 12)}…, 받기 기록 #${r.log.seq}${r.log.cached ? ' · 이미 있음' : ''})`].join('\n'), data: { found: true, ...w, inbox: relp(file), sha256: r.log.sha256, log_seq: r.log.seq } }; } },
+  { name: 'openalex_fulltext_hunt', roles: W, description: '효소(이름·유전자·EC)·파라미터·사람으로 OpenAlex 에서 무료 전문이 있는 논문만 찾는다(관련도 순, 철회 논문은 빼고 따로 보임). 질의는 search_literature 와 같은 함수가 짠다. 응답 원본은 수신함 data/fetched/openalex/ 에. 결과는 읽을 곳 후보일 뿐 — 값·인용 근거가 아니다. 종은 질의 낱말로만 좁혀져 다른 종 논문이 섞인다 — 사람 값인지는 원문에서', inputSchema: { type: 'object', properties: { enzyme: { type: 'string' }, gene: { type: 'string' }, ec: { type: 'string' }, param: { type: 'string', enum: Object.keys(KS.PARAMS) }, per_page: { type: 'integer' }, refetch: { type: 'boolean' } } },
+    run: async (a) => { const { query, url } = KS.openalexSearchUrl({ enzyme: a.enzyme, gene: a.gene, ec: a.ec, param: a.param, taxon: 9606 }, a.per_page || 25), file = join(OA_DIR, `SEARCH-${sha(url).slice(0, 16)}.json`);
+      const r = await get(file, url, a.refetch, 'openalex', OA_DIR);
+      if (!r.ok) return { text: `OpenAlex 검색 실패 (${r.error || '형식'}) — 받기 기록 #${r.log.seq}`, isError: true };
+      const { count, hits, retracted, no_link } = KS.parseOpenalexSearch(JSON.parse(readFileSync(file, 'utf8')));
+      return { text: [`질의: ${query}`, `공개 전문 ${count} 건 중 아래 ${hits.length} 건은 읽을 곳 후보 (값·인용 근거 아님)${no_link ? ` · 링크 없는 것 ${no_link} 뺌` : ''}`,
+        ...hits.map((h) => `  ${h.openalex} · PMID ${h.pmid || '없음'} · ${h.year || '?'} · ${h.oa_status} · ${h.title.slice(0, 90)}\n      ${h.oa_url}`),
+        ...(retracted.length ? [`⚠ 철회된 논문 ${retracted.length} 건 (후보에서 뺌): ${retracted.map((x) => x.pmid ? `PMID ${x.pmid}` : x.openalex).join(', ')}`] : []),
+        `수신함 ${relp(file)} (sha256 ${(r.log.sha256 || '').slice(0, 12)}…, 받기 기록 #${r.log.seq}${r.log.cached ? ' · 이미 있음' : ''})`].join('\n'), data: { query, count, hits, retracted, no_link, inbox: relp(file), sha256: r.log.sha256, log_seq: r.log.seq } }; } },
   { name: 'brenda_kinetics', roles: W, description: 'BRENDA 에서 EC 번호·생물종의 Km(mM)·kcat(s⁻¹) 기록과 그 문헌의 PubMed 번호를 받는다 (계정은 환경 변수 — 이 도구는 계정 정보를 돌려주지 않는다). 받은 원본은 수신함 data/fetched/brenda/ 에, 받을 때마다 받기 기록. 값은 후보 — 사람(9606) 값만 사람 칸에', inputSchema: { type: 'object', properties: { ec: { type: 'string', description: '예: 1.1.1.37' }, organism: { type: 'string', description: '기본 Homo sapiens' }, kinds: { type: 'array', items: { type: 'string', enum: ['km', 'kcat'] } }, refetch: { type: 'boolean' } }, required: ['ec'] },
     run: async (a) => {
       const ec = need(a, 'ec', /^\d+\.\d+\.\d+\.\d+$/), org = a.organism == null ? 'Homo sapiens' : need(a, 'organism', /^[A-Za-z][A-Za-z .-]{1,60}$/);

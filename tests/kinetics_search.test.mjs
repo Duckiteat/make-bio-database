@@ -50,3 +50,47 @@ test('④ UniProt 주소: 사람·검토됨 고정 · 형식 검사', () => {
   assert.match(KS.uniprotKineticsUrl({ accession: 'P40926' }), /accession%3AP40926/);
   for (const bad of [{ ec: 'x' }, { accession: 'zz' }, { gene: 'a b' }, {}]) assert.throws(() => KS.uniprotKineticsUrl(bad), /형식이 아님|필요함/);
 });
+
+// ⑤–⑧ OpenAlex — 식별자 대조 · 철회 · 무료 전문 링크. 네트워크 없음.
+const W = (o = {}) => ({ id: 'https://openalex.org/W2583150869', doi: 'https://DOI.ORG/10.1038/srep41882', display_name: 't', publication_year: 2017,
+  ids: { pmid: 'https://pubmed.ncbi.nlm.nih.gov/28139779', pmcid: 'https://www.ncbi.nlm.nih.gov/pmc/articles/5282582' },
+  open_access: { is_oa: true, oa_status: 'gold', oa_url: 'https://x/a.pdf' }, cited_by_count: 49, is_retracted: false, ...o });
+
+test('⑤ OpenAlex 주소: 식별자 정확히 하나 · 형식 검사 · DOI 정규화', () => {
+  assert.match(KS.openalexWorkUrl({ pmid: '28139779' }), /\/works\/pmid:28139779\?select=/);
+  assert.match(KS.openalexWorkUrl({ doi: 'https://DOI.ORG/10.1038/srep41882' }), /\/works\/doi:10\.1038%2Fsrep41882\?/);
+  assert.match(KS.openalexWorkUrl({ pmcid: '5282582' }), /\/works\/pmcid:PMC5282582\?/);
+  assert.match(KS.openalexWorkUrl({ pmcid: 'pmc5282582' }), /pmcid:PMC5282582/);
+  for (const bad of [{}, { pmid: '1', doi: '10.1/x' }, { pmid: '12a' }, { doi: 'not-a-doi' }, { pmcid: 'PMC; rm' }]) assert.throws(() => KS.openalexWorkUrl(bad), /정확히 하나|형식이 아님/);
+  assert.equal(KS.normDoi('doi:10.1234/ABC'), '10.1234/abc');
+  assert.equal(KS.normDoi('x'), null);
+  assert.equal(KS.normDoi('10.1/short'), null, '등록자 번호는 4자리 이상');
+});
+
+test('⑥ OpenAlex 작업 해석: 식별자 정리 · 물은 것과 어긋나면 mismatch (고치지 않음) · 공개가 아니면 링크 없음', () => {
+  const w = KS.parseOpenalexWork(W(), { pmid: '28139779' });
+  assert.deepEqual([w.openalex, w.pmid, w.pmcid, w.doi, w.oa_url, w.retracted, w.mismatch], ['W2583150869', '28139779', 'PMC5282582', '10.1038/srep41882', 'https://x/a.pdf', false, []]);
+  assert.deepEqual(KS.parseOpenalexWork(W(), { pmid: '1', doi: '10.9999/other' }).mismatch, ['pmid 1 ≠ 28139779', 'doi 10.9999/other ≠ 10.1038/srep41882']);
+  assert.equal(KS.parseOpenalexWork(W({ open_access: { is_oa: false, oa_url: 'https://leak' } })).oa_url, null, '공개 아님 → 링크를 내지 않음');
+  assert.equal(KS.parseOpenalexWork(W({ ids: {}, doi: null })).pmid, null);
+  assert.equal(KS.parseOpenalexWork({}), null);
+});
+
+test('⑦ OpenAlex 무료 전문 찾기: 질의는 같은 함수(사람 고정 · 주입 거부) · 공개 필터 고정', () => {
+  const { query, url } = KS.openalexSearchUrl({ gene: 'MDH2', param: 'km' }, 999);
+  assert.equal(query, KS.buildLiteratureQuery({ gene: 'MDH2', param: 'km' }));
+  assert.match(decodeURIComponent(url), /filter=open_access\.is_oa:true/);
+  assert.match(url, /per_page=100/);
+  assert.ok(!/sort=/.test(url), '정렬은 관련도(기본) — 인용 수 정렬 아님');
+  assert.throws(() => KS.openalexSearchUrl({ enzyme: 'a AND b' }), /연산자/);
+  assert.throws(() => KS.openalexSearchUrl({ gene: 'MDH2', taxon: 10090 }), /사람 9606 만/);
+});
+
+test('⑧ OpenAlex 검색 해석: 철회는 후보에서 빼 따로 · 링크 없는 것은 셈만', () => {
+  const r = KS.parseOpenalexSearch({ meta: { count: 7 }, results: [W(), W({ id: 'https://openalex.org/W2', is_retracted: true }), W({ id: 'https://openalex.org/W3', open_access: { is_oa: true, oa_url: null } }), null] });
+  assert.equal(r.count, 7);
+  assert.deepEqual(r.hits.map((x) => x.openalex), ['W2583150869']);
+  assert.deepEqual(r.retracted.map((x) => x.openalex), ['W2']);
+  assert.equal(r.no_link, 1);
+  assert.deepEqual(KS.parseOpenalexSearch({}), { count: 0, hits: [], retracted: [], no_link: 0 });
+});

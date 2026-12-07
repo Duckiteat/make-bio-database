@@ -4,12 +4,12 @@
 
 | 문서 | KB | 줄 | 입구 | 분류 |
 |---|---|---|---|---|
-| `.claude/skills/author/SKILL.md` | 13.7 | 145 |  | 미분류 |
+| `.claude/skills/author/SKILL.md` | 14.0 | 147 |  | 미분류 |
 | `.claude/skills/baseline/SKILL.md` | 4.8 | 72 |  | 미분류 |
 | `.claude/skills/develop/SKILL.md` | 6.6 | 86 |  | 미분류 |
 | `.claude/skills/field/SKILL.md` | 1.9 | 37 |  | 미분류 |
 | `.claude/skills/inspect/SKILL.md` | 6.9 | 89 |  | 미분류 |
-| `CHANGES.md` | 367.7 | 361 |  | 분류됨 1 |
+| `CHANGES.md` | 368.9 | 362 |  | 분류됨 1 |
 | `CLAUDE.md` | 8.1 | 98 | 입구 | 생성물 |
 | `DESIGN-v4.md` | 18.2 | 258 |  | 분류됨 152 |
 | `FEATURES.md` | 14.1 | 193 |  | 분류됨 122 |
@@ -40,7 +40,7 @@
 | `docs/design/tripartite-governance.md` | 11.2 | 133 |  | 분류됨 95 |
 | `docs/design/uncertainty-budget.md` | 7.2 | 80 |  | 미분류 |
 | `docs/design/work-verification.md` | 11.6 | 136 |  | 분류됨 88 |
-| `docs/modes/author.md` | 13.4 | 140 |  | 생성물 |
+| `docs/modes/author.md` | 13.7 | 142 |  | 생성물 |
 | `docs/modes/baseline.md` | 4.6 | 67 |  | 생성물 |
 | `docs/modes/develop.md` | 6.4 | 81 |  | 생성물 |
 | `docs/modes/field.md` | 1.7 | 32 |  | 생성물 |

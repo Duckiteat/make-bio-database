@@ -49,7 +49,7 @@
 | 서버 | 수 | 도구 |
 |---|---|---|
 | `mcp/clerk.mjs` | 10 | put_handoff · validate_patch · merge · augment_apply · register · assume_add · dictionary_add · accept · attest · write_derived |
-| `mcp/fetch.mjs` | 7 | resolve_access · fetch_abstract · fetch_fulltext · resolve_doi · search_literature · uniprot_kinetics · brenda_kinetics |
+| `mcp/fetch.mjs` | 9 | resolve_access · fetch_abstract · fetch_fulltext · resolve_doi · search_literature · uniprot_kinetics · openalex_work · openalex_fulltext_hunt · brenda_kinetics |
 | `mcp/query.mjs` | 12 | summary · map · context · mechanism · pattern · limitations · origin · assume_uses · qualgraph · retraction · inbox · verify_collection |
 | `mcp/run.mjs` | 3 | run_fate · run_ensemble · run_rate |
 
@@ -93,8 +93,8 @@
 | `tests/governance.test.mjs` | 24 |
 | `tests/guard-matrix.test.mjs` | 4 |
 | `tests/judicial_time.test.mjs` | 8 |
-| `tests/kinetics_search.test.mjs` | 4 |
-| `tests/mcp.test.mjs` | 12 |
+| `tests/kinetics_search.test.mjs` | 8 |
+| `tests/mcp.test.mjs` | 13 |
 | `tests/mcp_config.test.mjs` | 2 |
 | `tests/mcp_run.test.mjs` | 5 |
 | `tests/merge-check.test.mjs` | 7 |

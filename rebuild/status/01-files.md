@@ -7,21 +7,21 @@
 | 폴더 | 파일 | KB |
 |---|---|---|
 | data | 483 | 16696.4 |
-| rebuild | 38 | 6805.8 |
-| docs | 472 | 3680.1 |
-| (최상위) | 19 | 1037.3 |
-| tests | 120 | 859.9 |
+| rebuild | 38 | 6807.6 |
+| docs | 472 | 3680.4 |
+| (최상위) | 19 | 1038.5 |
+| tests | 120 | 864.0 |
 | workspace | 98 | 682.8 |
 | judicial | 37 | 657.9 |
 | attestations | 1 | 299.0 |
 | examples | 47 | 289.6 |
 | engine | 18 | 224.9 |
 | legislative | 3 | 80.3 |
+| mcp | 6 | 68.3 |
 | migrations | 13 | 59.8 |
-| mcp | 6 | 59.8 |
 | compiler | 8 | 57.8 |
 | schemas | 2 | 40.5 |
-| .claude | 6 | 38.8 |
+| .claude | 6 | 39.1 |
 | .github | 4 | 11.9 |
 
 ## 큰 파일 25
@@ -37,8 +37,8 @@
 | `rebuild/state/plans.jsonl` | 455.4 |
 | `data/fetched/consensus/uniprot/P61769.json` | 390.5 |
 | `data/fetched/uniprot/P61769.json` | 390.5 |
-| `rebuild/rules/changes.jsonl` | 373.6 |
-| `CHANGES.md` | 367.7 |
+| `rebuild/rules/changes.jsonl` | 374.9 |
+| `CHANGES.md` | 368.9 |
 | `data/fetched/consensus/uniprot/P04439.json` | 314.5 |
 | `data/fetched/uniprot/P04439.json` | 314.5 |
 | `attestations/registry.json` | 299.0 |

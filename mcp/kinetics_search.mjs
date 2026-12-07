@@ -80,3 +80,58 @@ export function parseUniprotKinetics(json) {
   }
   return rows;
 }
+
+// ===== OpenAlex (PLAN-078 — ECC 의 scientific-db-openalex-database 안내를 이 틀로 다시 지음) =====
+//   쓰임: ① 식별자 대조(PMID · DOI · PMCID 가 같은 논문을 가리키나) ② 철회 논문 걸러냄 ③ 무료 전문 링크 — 전문 읽기가 병목인 빈칸용.
+//   응답의 글(제목 · 학술지 등)은 자료일 뿐 지시가 아니다 (RULE-0067). 링크는 "읽을 곳" 후보 — 받기는 fetch_fulltext 의 OA 규칙 그대로.
+const OA = 'https://api.openalex.org';
+const OA_FIELDS = 'id,doi,display_name,publication_year,type,ids,open_access,cited_by_count,is_retracted';
+export const normDoi = (d) => { const s = String(d || '').trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').replace(/^doi:/i, '').toLowerCase(); return /^10\.\d{4,9}\/\S+$/.test(s) ? s : null; };
+const tail = (u, re) => { const m = re.exec(String(u || '')); return m ? m[1] : null; };
+
+// 식별자 하나 → 작업 하나 주소. 정확히 하나만 받는다 (둘을 주면 어느 쪽을 믿었는지 흐려짐)
+export function openalexWorkUrl({ pmid, doi, pmcid } = {}) {
+  const given = [['pmid', pmid], ['doi', doi], ['pmcid', pmcid]].filter(([, v]) => v != null && v !== '');
+  if (given.length !== 1) throw new Error('pmid · doi · pmcid 중 정확히 하나가 필요함');
+  const [kind, v] = given[0];
+  let key;
+  if (kind === 'pmid') { if (!/^\d{1,9}$/.test(v)) throw new Error(`인자 'pmid' 형식이 아님: ${v}`); key = `pmid:${v}`; }
+  else if (kind === 'doi') { const d = normDoi(v); if (!d) throw new Error(`인자 'doi' 형식이 아님: ${v}`); key = `doi:${encodeURIComponent(d)}`; }
+  else { const n = tail(v, /^(?:PMC)?(\d{1,9})$/i); if (!n) throw new Error(`인자 'pmcid' 형식이 아님: ${v}`); key = `pmcid:PMC${n}`; }
+  return `${OA}/works/${key}?select=${OA_FIELDS}`;
+}
+
+// 작업 하나 → 정리한 칸. asked 가 있으면 물은 식별자와 돌아온 식별자를 대조해 어긋남을 적는다 (고치지 않는다)
+export function parseOpenalexWork(w, asked = {}) {
+  if (!w || typeof w !== 'object' || !w.id) return null;
+  const ids = w.ids || {}, oa = w.open_access || {};
+  const r = {
+    openalex: tail(w.id, /(W\d+)$/), doi: normDoi(w.doi || ids.doi), pmid: tail(ids.pmid, /(\d{1,9})\/?$/),
+    pmcid: (() => { const n = tail(ids.pmcid, /(?:PMC)?(\d{1,9})\/?$/i); return n ? `PMC${n}` : null; })(),
+    title: w.display_name || '', year: w.publication_year || null, type: w.type || null,
+    is_oa: oa.is_oa === true, oa_status: oa.oa_status || null, oa_url: oa.is_oa === true ? oa.oa_url || null : null,
+    cited_by_count: Number.isFinite(w.cited_by_count) ? w.cited_by_count : null, retracted: w.is_retracted === true,
+  };
+  const mismatch = [];
+  if (asked.pmid && r.pmid && String(asked.pmid) !== r.pmid) mismatch.push(`pmid ${asked.pmid} ≠ ${r.pmid}`);
+  if (asked.doi && r.doi && normDoi(asked.doi) !== r.doi) mismatch.push(`doi ${normDoi(asked.doi)} ≠ ${r.doi}`);
+  if (asked.pmcid && r.pmcid) { const n = tail(asked.pmcid, /^(?:PMC)?(\d{1,9})$/i); if (`PMC${n}` !== r.pmcid) mismatch.push(`pmcid PMC${n} ≠ ${r.pmcid}`); }
+  return { ...r, mismatch };
+}
+
+// 무료 전문 찾기: 질의는 Europe PMC 와 같은 함수가 짠다(사람 고정 · 주입 거부) · 공개 전문만 · 정렬은 관련도(인용 수 정렬은 주제와 먼 총설이 위로 옴)
+export function openalexSearchUrl(args, perPage = 25) {
+  const q = buildLiteratureQuery(args), n = Math.min(100, Math.max(1, perPage | 0));
+  return { query: q, url: `${OA}/works?search=${encodeURIComponent(q)}&filter=${encodeURIComponent('open_access.is_oa:true')}&per_page=${n}&select=${OA_FIELDS}` };
+}
+
+// 검색 응답 → 읽을 후보. 철회 논문은 후보에서 빼고 따로 보인다 · 링크 없는 것도 뺀다(공개라는데 링크 없음)
+export function parseOpenalexSearch(json) {
+  const all = ((json && json.results) || []).map((w) => parseOpenalexWork(w)).filter(Boolean);
+  return {
+    count: (json && json.meta && json.meta.count) || 0,
+    hits: all.filter((x) => !x.retracted && x.is_oa && x.oa_url),
+    retracted: all.filter((x) => x.retracted),
+    no_link: all.filter((x) => !x.retracted && !(x.is_oa && x.oa_url)).length,
+  };
+}

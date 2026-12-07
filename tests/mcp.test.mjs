@@ -124,7 +124,15 @@ test('⑧ fetch 인자 검사 (네트워크 없음): PMID 형식이 아니면 �
   const { out } = call('fetch.mjs', [tool('fetch_fulltext', { pmid: 'PMC123; rm -rf' }), { method: 'tools/list' }]);
   assert.equal(out[0].result.isError, true);
   assert.match(text(out[0]), /형식이 아님/);
-  assert.deepEqual(out[1].result.tools.map((t) => t.name), ['resolve_access', 'fetch_abstract', 'fetch_fulltext', 'resolve_doi', 'search_literature', 'uniprot_kinetics', 'brenda_kinetics']);
+  assert.deepEqual(out[1].result.tools.map((t) => t.name), ['resolve_access', 'fetch_abstract', 'fetch_fulltext', 'resolve_doi', 'search_literature', 'uniprot_kinetics', 'openalex_work', 'openalex_fulltext_hunt', 'brenda_kinetics']);
+});
+
+test('⑧′ fetch OpenAlex 인자 검사 (네트워크 없음): 식별자가 둘 · 형식 틀림 · 주입은 받기 전에 거부', () => {
+  const { out } = call('fetch.mjs', [tool('openalex_work', { pmid: '1', doi: '10.1/x' }), tool('openalex_work', { pmcid: 'PMC1; rm -rf' }), tool('openalex_fulltext_hunt', { enzyme: 'x" OR 1=1' })]);
+  for (const o of out) assert.equal(o.result.isError, true);
+  assert.match(text(out[0]), /정확히 하나/);
+  assert.match(text(out[1]), /형식이 아님/);
+  assert.match(text(out[2]), /형식이 아님/);
 });
 
 test('⑨ fetch resolve_doi 인자 검사 (네트워크 없음) · 수신함의 DOI 검색 기록도 출처 상태로 읽힌다', () => {
