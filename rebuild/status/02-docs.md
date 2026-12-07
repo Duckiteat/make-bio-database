@@ -4,12 +4,19 @@
 
 | 문서 | KB | 줄 | 입구 | 분류 |
 |---|---|---|---|---|
+| `.claude/skills/agent-introspection-debugging/SKILL.md` | 5.9 | 156 |  | 미분류 |
 | `.claude/skills/author/SKILL.md` | 14.0 | 147 |  | 미분류 |
 | `.claude/skills/baseline/SKILL.md` | 4.8 | 72 |  | 미분류 |
+| `.claude/skills/council/SKILL.md` | 6.8 | 208 |  | 미분류 |
 | `.claude/skills/develop/SKILL.md` | 6.6 | 86 |  | 미분류 |
 | `.claude/skills/field/SKILL.md` | 1.9 | 37 |  | 미분류 |
 | `.claude/skills/inspect/SKILL.md` | 6.9 | 89 |  | 미분류 |
-| `CHANGES.md` | 368.9 | 362 |  | 분류됨 1 |
+| `.claude/skills/loop-design-check/SKILL.md` | 12.2 | 147 |  | 미분류 |
+| `.claude/skills/santa-method/SKILL.md` | 13.4 | 311 |  | 미분류 |
+| `.claude/skills/scientific-thinking-literature-review/SKILL.md` | 5.6 | 198 |  | 미분류 |
+| `.claude/skills/scientific-thinking-scholar-evaluation/SKILL.md` | 5.3 | 165 |  | 미분류 |
+| `.claude/skills/strategic-compact/SKILL.md` | 7.2 | 129 |  | 미분류 |
+| `CHANGES.md` | 370.0 | 363 |  | 분류됨 1 |
 | `CLAUDE.md` | 8.1 | 98 | 입구 | 생성물 |
 | `DESIGN-v4.md` | 18.2 | 258 |  | 분류됨 152 |
 | `FEATURES.md` | 14.1 | 193 |  | 분류됨 122 |
@@ -477,7 +484,7 @@
 | `docs/textbook/06-출력-해석.md` | 22.9 | 197 |  | 분류됨 115 |
 | `docs/textbook/07-AI-작업-절차.md` | 19.4 | 186 |  | 분류됨 117 |
 | `docs/textbook/08-한계와-진화.md` | 7.5 | 77 |  | 분류됨 46 |
-| `docs/textbook/90-부록-자동생성.md` | 152.5 | 890 |  | 생성물 |
+| `docs/textbook/90-부록-자동생성.md` | 153.1 | 891 |  | 생성물 |
 | `limitations.md` | 95.5 | 199 |  | 생성물 |
 | `workspace/21-security-bundles-README.md` | 2.9 | 25 |  | 미분류 |
 | `workspace/CODEOWNERS-README.md` | 2.9 | 25 |  | 미분류 |

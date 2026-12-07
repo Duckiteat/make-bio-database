@@ -8,7 +8,7 @@
 //   ⑤–⑦ 번호 사전 (rebuild/index): 표 형식 · 예시가 자기 이름공간에만 · 저장소의 번호 모양이 모두 이름공간 하나에
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync, existsSync, mkdtempSync, writeFileSync, appendFileSync, copyFileSync, rmSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync, mkdtempSync, writeFileSync, appendFileSync, copyFileSync, rmSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { createRequire } from 'node:module';
@@ -59,7 +59,7 @@ test('③ 서기 구역 rebuild 는 관리 파일 · 계획 기록 · 계획 생
   assert.throws(() => CLERK.writeState('plan-log.jsonl', 'x\n', ROOT), /덧붙이기만/, '걸어온 길을 줄이거나 고치는 쓰기');
   for (const bad of ['docs/plan/other.md', 'docs/plan/items/X-1.md', 'docs/plan/../CLAUDE.md', 'docs/design/build-plan.md', 'docs/plan/decisions/x.md']) assert.throws(() => CLERK.writePlanFile(bad, 'x', ROOT), /계획 생성 파일/, bad);
   for (const bad of ['../x.md', 'x.json', 'X.md', 'a/b.md']) assert.throws(() => CLERK.writeStatus(bad, 'x', ROOT), /관리 파일 이름/, bad);
-  for (const bad of ['../CLAUDE.md', 'build-plan.md', 'modes/author.md', 'docs/modes/Author.md', 'docs/modes/a/b.md', '.claude/skills/x/other.md', '.claude/settings.json', 'x.md']) assert.throws(() => CLERK.writeHubDoc(bad, 'x', ROOT), /중심·모드 문서 이름/, bad);
+  for (const bad of ['../CLAUDE.md', 'build-plan.md', 'modes/author.md', 'docs/modes/Author.md', 'docs/modes/a/b.md', '.claude/skills/x/other.md', '.claude/skills/-x/SKILL.md', '.claude/skills/X-y/SKILL.md', '.claude/skills/a/b/SKILL.md', '.claude/settings.json', 'x.md']) assert.throws(() => CLERK.writeHubDoc(bad, 'x', ROOT), /중심·모드 문서 이름/, bad);
 });
 
 test('④ 분류 장부에 형식 오류가 없고, 분류한 문서는 빠진 줄이 없다', () => {
@@ -168,6 +168,27 @@ test('⑬ 옛 규칙 대조 (6 단계): 살아 있는 규칙은 모두 새 구�
   for (const m of RENDER.MODE_KEYS) assert.equal(count(d[`docs/modes/${m}.md`], '## 형식 설명'), READ.listSpec(m).split('\n').filter(Boolean).length, m);
   // 스킬은 모드 문서와 같은 본문
   for (const m of RENDER.MODE_KEYS) assert.ok(d[`.claude/skills/${m}/SKILL.md`].endsWith(d[`docs/modes/${m}.md`]), m);
+});
+
+test('⑬b 들여온 스킬: rebuild/skills-vendor 를 바이트 그대로 · 모드 이름 · 앞머리 어긋남 · 이상한 이름은 거부', () => {
+  const d = RENDER.build(ROOT);
+  for (const [n, t] of RENDER.vendorSkills(ROOT)) {
+    assert.equal(d[`.claude/skills/${n}/SKILL.md`], t, n);
+    assert.ok(/MIT License/.test(t) && /원본/.test(t), `${n} — 출처 · 고지 머리말`);
+    assert.ok(existsSync(join(ROOT, 'rebuild/skills-vendor', n, 'LICENSE-ECC')), `${n} — 라이선스 전문`);
+  }
+  const tmp = mkdtempSync(join(tmpdir(), 'vendor-'));
+  const put = (n, t) => { mkdirSync(join(tmp, 'rebuild/skills-vendor', n), { recursive: true }); writeFileSync(join(tmp, 'rebuild/skills-vendor', n, 'SKILL.md'), t); };
+  try {
+    put('author', '---\nname: author\n---\n');
+    assert.throws(() => RENDER.vendorSkills(tmp), /모드 스킬 이름과 겹침/);
+    rmSync(join(tmp, 'rebuild/skills-vendor/author'), { recursive: true });
+    put('x-y', '---\nname: other\n---\n');
+    assert.throws(() => RENDER.vendorSkills(tmp), /앞머리 name/);
+    rmSync(join(tmp, 'rebuild/skills-vendor/x-y'), { recursive: true });
+    put('Bad_Name', '---\nname: Bad_Name\n---\n');
+    assert.throws(() => RENDER.vendorSkills(tmp), /소문자/);
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
 });
 
 test('⑭ 명령 장부 (6c): dbtool 의 명령·MCP 의 도구가 장부와 하나씩 맞고, 모드·쓰기 구역은 정해진 것만', () => {

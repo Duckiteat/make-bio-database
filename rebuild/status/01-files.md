@@ -7,21 +7,21 @@
 | 폴더 | 파일 | KB |
 |---|---|---|
 | data | 483 | 16696.4 |
-| rebuild | 38 | 6815.0 |
-| docs | 474 | 3690.2 |
-| (최상위) | 19 | 1038.5 |
-| tests | 120 | 864.0 |
+| rebuild | 52 | 6879.8 |
+| docs | 474 | 3691.7 |
+| (최상위) | 19 | 1039.6 |
+| tests | 120 | 865.3 |
 | workspace | 98 | 682.8 |
 | judicial | 37 | 657.9 |
 | attestations | 1 | 299.0 |
 | examples | 47 | 289.6 |
 | engine | 18 | 224.9 |
+| .claude | 13 | 95.3 |
 | legislative | 3 | 80.3 |
 | mcp | 6 | 68.3 |
 | migrations | 13 | 59.8 |
 | compiler | 8 | 57.8 |
 | schemas | 2 | 40.5 |
-| .claude | 6 | 39.1 |
 | .github | 4 | 11.9 |
 
 ## 큰 파일 25
@@ -38,7 +38,7 @@
 | `data/fetched/consensus/uniprot/P61769.json` | 390.5 |
 | `data/fetched/uniprot/P61769.json` | 390.5 |
 | `rebuild/rules/changes.jsonl` | 374.9 |
-| `CHANGES.md` | 368.9 |
+| `CHANGES.md` | 370.0 |
 | `data/fetched/consensus/uniprot/P04439.json` | 314.5 |
 | `data/fetched/uniprot/P04439.json` | 314.5 |
 | `attestations/registry.json` | 299.0 |
@@ -51,5 +51,5 @@
 | `data/assumptions.jsonl` | 182.3 |
 | `data/fetched/consensus/uniprot/P62877.json` | 179.6 |
 | `data/fetched/uniprot/P62877.json` | 179.6 |
-| `docs/textbook/storage-map.json` | 178.2 |
+| `docs/textbook/storage-map.json` | 179.1 |
 | `rebuild/rules/rules.jsonl` | 178.1 |

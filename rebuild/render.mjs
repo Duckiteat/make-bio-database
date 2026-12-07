@@ -1,8 +1,9 @@
 // 새 구조 문서 생성기 (재건 6 단계) — 규칙 장부와 모드 원본에서 중심 문서·모드 문서·스킬을 만든다.
 //   원본: rebuild/rules/rules.jsonl (규칙 하나 = 기록 하나) · rebuild/rules/modes.json (모드 머리말) · rebuild/rules/commands.jsonl (명령 장부) · rebuild/ledger/units.jsonl (규칙이 온 절)
 //   결과: 제자리에 바로 — CLAUDE.md · docs/modes/<모드>.md · .claude/skills/<모드>/SKILL.md (재건 8 단계)
+//   들여온 스킬: rebuild/skills-vendor/<이름>/SKILL.md 를 .claude/skills/<이름>/SKILL.md 로 바이트 그대로 (출처 · 고지는 그 폴더에). 모드 이름과 겹치면 거부
 // 계약: 순수 — 같은 원본이면 같은 바이트. 쓰기는 rebuild/status.mjs 가 서기(writeDraftDoc)로. 손으로 고치지 않는다.
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const MODE_KEYS = ['author', 'baseline', 'develop', 'field', 'inspect'];
@@ -78,7 +79,21 @@ export function build(root) {
     out[`docs/modes/${m.key}.md`] = body;
     out[`.claude/skills/${m.key}/SKILL.md`] = `---\nname: ${m.key}\ndescription: "${m.name} 모드 — ${m.when}. 세션을 이 모드로 시작할 때 연다 (한 세션 = 한 모드)."\n---\n\n${body}`;
   }
+  for (const [name, text] of vendorSkills(root)) out[`.claude/skills/${name}/SKILL.md`] = text;
   return out;
+}
+
+// 들여온 스킬 — 원본은 rebuild/skills-vendor/<이름>/SKILL.md (바깥 저장소에서 고쳐 들인 것, 머리말에 출처 · 고지). 모드 스킬 자리를 덮지 못한다
+export function vendorSkills(root) {
+  const dir = join(root, 'rebuild/skills-vendor');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).sort().filter((n) => existsSync(join(dir, n, 'SKILL.md'))).map((n) => {
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(n)) throw new Error(`들여온 스킬 이름 ${n} — 소문자 · 숫자 · 하이픈만`);
+    if (MODE_KEYS.includes(n)) throw new Error(`들여온 스킬 ${n} 이 모드 스킬 이름과 겹침 — 모드 스킬을 덮지 못함`);
+    const text = readFileSync(join(dir, n, 'SKILL.md'), 'utf8');
+    if (!new RegExp(`^---\\nname: ${n}\\n`).test(text)) throw new Error(`들여온 스킬 ${n} — 앞머리 name 이 폴더 이름과 다름`);
+    return [n, text];
+  });
 }
 
 export { MODE_KEYS };

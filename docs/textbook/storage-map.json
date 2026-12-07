@@ -1441,6 +1441,19 @@
       ]
     },
     {
+      "path": "rebuild/skills-vendor/*/*",
+      "class": "spec",
+      "format": "Markdown — 들여온 스킬 원본 <이름>/SKILL.md (앞머리 name = 폴더 이름 · 머리말에 원본 저장소 · 커밋 · 고친 곳 · 고지) + LICENSE-ECC (원 라이선스 전문)",
+      "writer": "사람 · AI (develop 세션) — 바깥 저장소 스킬을 고쳐 들일 때만, 사용자 요청이 있을 때",
+      "readers": "rebuild/render.mjs vendorSkills → .claude/skills/<이름>/SKILL.md · tests/rebuild.test.mjs ⑬b",
+      "interpret": "바깥에서 들인 작업 지침의 원본. 생성기가 바이트 그대로 스킬 자리에 옮긴다 — 모드 스킬 이름은 쓸 수 없다. 지침은 저장소 규칙보다 아래(머리말에 적음).",
+      "level": "L2",
+      "area": "doc:spec",
+      "write_keys": [
+        "session:develop"
+      ]
+    },
+    {
       "path": "CHANGES.md",
       "class": "log",
       "format": "Markdown 표 (맨 위가 최신, 추가 전용)",

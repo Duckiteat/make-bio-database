@@ -268,7 +268,7 @@ export function writeStatus(name, content, root) {
 }
 // 중심 문서 · 모드 문서 · 스킬 (재건 8 단계 — 규칙 장부·모드 원본에서 생성, 손으로 고치지 않는다)
 export function writeHubDoc(name, content, root) {
-  if (!/^(CLAUDE\.md|docs\/modes\/[a-z]+\.md|\.claude\/skills\/[a-z]+\/SKILL\.md)$/.test(name)) refuse('RULE-0014', `중심·모드 문서 이름 '${name}' — CLAUDE.md · docs/modes/<모드>.md · .claude/skills/<모드>/SKILL.md 만`);
+  if (!/^(CLAUDE\.md|docs\/modes\/[a-z]+\.md|\.claude\/skills\/[a-z][a-z0-9-]*\/SKILL\.md)$/.test(name)) refuse('RULE-0014', `중심·모드 문서 이름 '${name}' — CLAUDE.md · docs/modes/<모드>.md · .claude/skills/<모드>/SKILL.md 만`);
   return put('rebuild', join(root || ROOT, ...name.split('/')), content);
 }
 
