@@ -91,6 +91,7 @@
 | `tests/gap_schema.test.mjs` | 3 |
 | `tests/gate.test.mjs` | 10 |
 | `tests/governance.test.mjs` | 24 |
+| `tests/growth.test.mjs` | 2 |
 | `tests/guard-matrix.test.mjs` | 4 |
 | `tests/judicial_time.test.mjs` | 8 |
 | `tests/kinetics_search.test.mjs` | 8 |

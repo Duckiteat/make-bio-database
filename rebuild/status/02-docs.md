@@ -16,7 +16,7 @@
 | `.claude/skills/scientific-thinking-literature-review/SKILL.md` | 5.6 | 198 |  | 미분류 |
 | `.claude/skills/scientific-thinking-scholar-evaluation/SKILL.md` | 5.3 | 165 |  | 미분류 |
 | `.claude/skills/strategic-compact/SKILL.md` | 7.2 | 129 |  | 미분류 |
-| `CHANGES.md` | 370.0 | 363 |  | 분류됨 1 |
+| `CHANGES.md` | 370.6 | 364 |  | 분류됨 1 |
 | `CLAUDE.md` | 8.1 | 98 | 입구 | 생성물 |
 | `DESIGN-v4.md` | 18.2 | 258 |  | 분류됨 152 |
 | `FEATURES.md` | 14.1 | 193 |  | 분류됨 122 |
@@ -54,7 +54,7 @@
 | `docs/modes/inspect.md` | 6.7 | 84 |  | 생성물 |
 | `docs/plan/ORDER.md` | 41.0 | 123 |  | 생성물 |
 | `docs/plan/assay.md` | 5.3 | 84 |  | 생성물 |
-| `docs/plan/build.md` | 62.9 | 557 |  | 생성물 |
+| `docs/plan/build.md` | 63.1 | 558 |  | 생성물 |
 | `docs/plan/decisions/DEC-0001.md` | 1.0 | 12 |  | 생성물 |
 | `docs/plan/decisions/DEC-0002.md` | 0.9 | 11 |  | 생성물 |
 | `docs/plan/decisions/DEC-0003.md` | 1.3 | 17 |  | 생성물 |
@@ -150,6 +150,7 @@
 | `docs/plan/decisions/DEC-0101.md` | 1.6 | 11 |  | 생성물 |
 | `docs/plan/decisions/DEC-0102.md` | 1.4 | 14 |  | 생성물 |
 | `docs/plan/decisions/DEC-0103.md` | 1.5 | 13 |  | 생성물 |
+| `docs/plan/decisions/DEC-0104.md` | 2.0 | 16 |  | 생성물 |
 | `docs/plan/items/ASY-00.md` | 5.8 | 32 |  | 생성물 |
 | `docs/plan/items/ASY-01.md` | 1.5 | 22 |  | 생성물 |
 | `docs/plan/items/ASY-02.md` | 1.5 | 22 |  | 생성물 |
@@ -289,12 +290,12 @@
 | `docs/plan/items/PLAN-116.md` | 18.8 | 80 |  | 생성물 |
 | `docs/plan/items/PLAN-117.md` | 6.1 | 32 |  | 생성물 |
 | `docs/plan/items/PLAN-118.md` | 6.2 | 34 |  | 생성물 |
-| `docs/plan/items/PLAN-119.md` | 1.7 | 21 |  | 생성물 |
-| `docs/plan/items/PLAN-120.md` | 1.8 | 22 |  | 생성물 |
-| `docs/plan/items/PLAN-121.md` | 3.6 | 31 |  | 생성물 |
-| `docs/plan/items/PLAN-122.md` | 3.9 | 32 |  | 생성물 |
-| `docs/plan/items/PLAN-123.md` | 3.0 | 31 |  | 생성물 |
-| `docs/plan/items/PLAN-124.md` | 1.7 | 21 |  | 생성물 |
+| `docs/plan/items/PLAN-119.md` | 2.6 | 24 |  | 생성물 |
+| `docs/plan/items/PLAN-120.md` | 2.0 | 23 |  | 생성물 |
+| `docs/plan/items/PLAN-121.md` | 3.8 | 32 |  | 생성물 |
+| `docs/plan/items/PLAN-122.md` | 4.1 | 33 |  | 생성물 |
+| `docs/plan/items/PLAN-123.md` | 3.2 | 32 |  | 생성물 |
+| `docs/plan/items/PLAN-124.md` | 1.9 | 22 |  | 생성물 |
 | `docs/plan/items/PLAN-125.md` | 1.4 | 21 |  | 생성물 |
 | `docs/plan/items/PLAN-126.md` | 1.6 | 21 |  | 생성물 |
 | `docs/plan/items/PLAN-127.md` | 1.6 | 21 |  | 생성물 |
@@ -469,6 +470,7 @@
 | `docs/reports/2026-11-24-orchestrator-parallel-architecture-design.md` | 60.3 | 520 |  | 미분류 |
 | `docs/reports/2026-11-24-security-bundles-check.md` | 3.0 | 12 |  | 미분류 |
 | `docs/reports/2026-11-25-human-signing-key-setup.md` | 3.6 | 43 |  | 미분류 |
+| `docs/reports/2026-12-07-growth-baseline.md` | 3.4 | 30 |  | 미분류 |
 | `docs/reports/collection-system-develop-brief.md` | 6.5 | 69 |  | 미분류 |
 | `docs/reports/mhc-dc-maturation-lps-fate.md` | 8.6 | 102 |  | 미분류 |
 | `docs/reports/project-management-system-audit.md` | 40.3 | 477 |  | 미분류 |
@@ -484,7 +486,7 @@
 | `docs/textbook/06-출력-해석.md` | 22.9 | 197 |  | 분류됨 115 |
 | `docs/textbook/07-AI-작업-절차.md` | 19.4 | 186 |  | 분류됨 117 |
 | `docs/textbook/08-한계와-진화.md` | 7.5 | 77 |  | 분류됨 46 |
-| `docs/textbook/90-부록-자동생성.md` | 153.1 | 891 |  | 생성물 |
+| `docs/textbook/90-부록-자동생성.md` | 153.8 | 893 |  | 생성물 |
 | `limitations.md` | 95.5 | 199 |  | 생성물 |
 | `workspace/21-security-bundles-README.md` | 2.9 | 25 |  | 미분류 |
 | `workspace/CODEOWNERS-README.md` | 2.9 | 25 |  | 미분류 |

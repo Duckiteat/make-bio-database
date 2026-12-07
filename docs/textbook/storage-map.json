@@ -1659,6 +1659,20 @@
       ]
     },
     {
+      "path": "tests/growth.test.mjs",
+      "class": "verification",
+      "format": "node:test",
+      "writer": "사람·AI",
+      "readers": "node --test tests/*.test.mjs",
+      "interpret": "성장 속도 기준선 시험 (PLAN-119) — 실측 상수만 셈 · 주마다 끝 상태 · 순증 · 과학 커밋 · 사용자 결정 셈.",
+      "level": "L2",
+      "area": "code:tests",
+      "write_keys": [
+        "session:develop",
+        "session:field"
+      ]
+    },
+    {
       "path": "tests/supervise.test.mjs",
       "class": "verification",
       "format": "node:test",
@@ -3039,6 +3053,19 @@
       "writer": "사람·AI",
       "readers": "rebuild/status.mjs (계획 문서 생성) · rebuild/plan.mjs · rebuild/read.mjs · rebuild/plan-import.mjs · tests/rebuild.test.mjs ⑯–⑲",
       "interpret": "계획 기록 (6c · DEC-0027) — 계획은 기록, 글은 생성물. check 가 정확성(참조가 풀림 · 지금 = 사건을 접은 것 · 근거 있는 종합·방향 · 인용이 원문에 그대로)을 보고, 통과해야 쓴다.",
+      "level": "L2",
+      "area": "code:tools",
+      "write_keys": [
+        "session:develop"
+      ]
+    },
+    {
+      "path": "rebuild/growth.mjs",
+      "class": "management",
+      "format": "Node 스크립트 + 모듈 (표준 출력만 — [--json] / 순수 — measure · weekly · render)",
+      "writer": "사람·AI",
+      "readers": "사람·AI · tests/growth.test.mjs",
+      "interpret": "성장 속도 기준선 (PLAN-119 · DEC-0096 0 단계) — git 기록과 계획 장부에서 주마다 과학 축(T · D · O · 실측 상수 · 도장 · L) 순증 · 과학 대 개발 커밋 · 병합 · 사용자 결정을 센다. 읽기만. PLAN-133 이 같은 명령으로 다시 잰다.",
       "level": "L2",
       "area": "code:tools",
       "write_keys": [

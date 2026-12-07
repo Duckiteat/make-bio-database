@@ -8,18 +8,18 @@
 
 | 모드 | 파일 | KB |
 |---|---|---|
-| 공통 `common` | 418 | 8935.4 |
+| 공통 `common` | 420 | 8951.6 |
 | 정보 작성 `author` | 576 | 17539.9 |
 | 기초시험 `baseline` | 45 | 287.8 |
-| 디벨롭 `develop` | 222 | 2793.6 |
+| 디벨롭 `develop` | 223 | 2796.6 |
 | 적분장 `field` | 0 | 0.0 |
-| 점검·검증 `inspect` | 137 | 2184.3 |
+| 점검·검증 `inspect` | 138 | 2187.7 |
 
 ## 규칙별
 
 | 형식 | 모드 | 파일 | KB | 왜 |
 |---|---|---|---|---|
-| `rebuild/**` | common | 52 | 6879.8 | 재건 관리 — 모든 모드가 읽기만 |
+| `rebuild/**` | common | 53 | 6890.1 | 재건 관리 — 모든 모드가 읽기만 |
 | `data/fetched/**` | author | 405 | 13954.0 | 수신함 — 정보 작성·수집이 받는다 (점검·검증이 대조) |
 | `data/db.json` | author | 1 | 696.6 | 지식 원본 — 패치·관문으로만 |
 | `data/patches/**` | author | 71 | 1082.5 | 병합 기록 |
@@ -50,15 +50,15 @@
 | `scenarios.js` | develop | 1 | 1.6 | 시나리오 읽기 |
 | `inbox.js` | develop | 1 | 5.4 | 수신함 해석 |
 | `tests/fixtures/rejections/**` | develop | 29 | 35.7 | 거부 말뭉치 |
-| `tests/**` | develop | 91 | 829.6 | 시험 |
+| `tests/**` | develop | 92 | 832.0 | 시험 |
 | `viewer.html` | inspect | 1 | 33.7 | 화면 — 사람이 읽는 자리 |
 | `index.html` | inspect | 1 | 33.7 | 화면 복사본 |
-| `docs/reports/**` | inspect | 127 | 1802.9 | 보고서 — 읽기·점검 |
-| `docs/textbook/**` | common | 12 | 530.8 | 교과서 — 재건으로 읽기 모드가 대신할 글 |
+| `docs/reports/**` | inspect | 128 | 1806.3 | 보고서 — 읽기·점검 |
+| `docs/textbook/**` | common | 12 | 532.6 | 교과서 — 재건으로 읽기 모드가 대신할 글 |
 | `docs/design/**` | common | 23 | 351.3 | 설계 문서 — 장부 단위가 모드를 따로 가짐 |
-| `docs/**` | common | 312 | 1006.7 | 안내 문서 |
+| `docs/**` | common | 313 | 1010.7 | 안내 문서 |
 | `limitations.md` | author | 1 | 95.5 | 한계 등록부 (생성물) |
-| `CHANGES.md` | develop | 1 | 370.0 | 변경 기록 |
+| `CHANGES.md` | develop | 1 | 370.6 | 변경 기록 |
 | `SCHEMA.md` | author | 1 | 112.6 | 형식 |
 | `*.md` | common | 4 | 65.0 | 최상위 문서 |
 | `.claude/**` | common | 13 | 95.3 | 도구 설정 |

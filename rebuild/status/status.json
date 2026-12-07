@@ -13,7 +13,7 @@
       "rows": [
        [
         "저장소 파일 (관리 파일 제외)",
-        "1398 개 · 31740.9 KB"
+        "1402 개 · 31763.6 KB"
        ],
        [
         "입구 문서 1 곳 합",
@@ -25,11 +25,11 @@
        ],
        [
         "문서(.md, data·tests·rebuild 밖)",
-        "520 개 · 4278.3 KB"
+        "522 개 · 4287.1 KB"
        ],
        [
         "아직 분류하지 않은 문서",
-        "138 개 · 1575.1 KB"
+        "139 개 · 1578.5 KB"
        ],
        [
         "장부 단위",
@@ -53,7 +53,7 @@
        ],
        [
         "시험 (test·it) / 거부 말뭉치",
-        "578 / 28"
+        "580 / 28"
        ],
        [
         "번호 이름공간",
@@ -117,23 +117,23 @@
        ],
        [
         "rebuild",
-        "52",
-        "6879.8"
+        "53",
+        "6890.1"
        ],
        [
         "docs",
-        "474",
-        "3691.7"
+        "476",
+        "3701.0"
        ],
        [
         "(최상위)",
         "19",
-        "1039.6"
+        "1040.3"
        ],
        [
         "tests",
-        "120",
-        "865.3"
+        "121",
+        "867.7"
        ],
        [
         "workspace",
@@ -231,11 +231,11 @@
        ],
        [
         "`rebuild/state/plan-log.jsonl`",
-        "502.8"
+        "503.7"
        ],
        [
         "`rebuild/state/plans.jsonl`",
-        "458.4"
+        "460.2"
        ],
        [
         "`data/fetched/consensus/uniprot/P61769.json`",
@@ -251,7 +251,7 @@
        ],
        [
         "`CHANGES.md`",
-        "370.0"
+        "370.6"
        ],
        [
         "`data/fetched/consensus/uniprot/P04439.json`",
@@ -294,16 +294,16 @@
         "182.3"
        ],
        [
+        "`docs/textbook/storage-map.json`",
+        "180.3"
+       ],
+       [
         "`data/fetched/consensus/uniprot/P62877.json`",
         "179.6"
        ],
        [
         "`data/fetched/uniprot/P62877.json`",
         "179.6"
-       ],
-       [
-        "`docs/textbook/storage-map.json`",
-        "179.1"
        ],
        [
         "`rebuild/rules/rules.jsonl`",
@@ -417,8 +417,8 @@
        ],
        [
         "`CHANGES.md`",
-        "370.0",
-        "363",
+        "370.6",
+        "364",
         "",
         "분류됨 1"
        ],
@@ -683,8 +683,8 @@
        ],
        [
         "`docs/plan/build.md`",
-        "62.9",
-        "557",
+        "63.1",
+        "558",
         "",
         "생성물"
        ],
@@ -1350,6 +1350,13 @@
         "`docs/plan/decisions/DEC-0103.md`",
         "1.5",
         "13",
+        "",
+        "생성물"
+       ],
+       [
+        "`docs/plan/decisions/DEC-0104.md`",
+        "2.0",
+        "16",
         "",
         "생성물"
        ],
@@ -2328,43 +2335,43 @@
        ],
        [
         "`docs/plan/items/PLAN-119.md`",
-        "1.7",
-        "21",
+        "2.6",
+        "24",
         "",
         "생성물"
        ],
        [
         "`docs/plan/items/PLAN-120.md`",
-        "1.8",
-        "22",
+        "2.0",
+        "23",
         "",
         "생성물"
        ],
        [
         "`docs/plan/items/PLAN-121.md`",
-        "3.6",
-        "31",
-        "",
-        "생성물"
-       ],
-       [
-        "`docs/plan/items/PLAN-122.md`",
-        "3.9",
+        "3.8",
         "32",
         "",
         "생성물"
        ],
        [
+        "`docs/plan/items/PLAN-122.md`",
+        "4.1",
+        "33",
+        "",
+        "생성물"
+       ],
+       [
         "`docs/plan/items/PLAN-123.md`",
-        "3.0",
-        "31",
+        "3.2",
+        "32",
         "",
         "생성물"
        ],
        [
         "`docs/plan/items/PLAN-124.md`",
-        "1.7",
-        "21",
+        "1.9",
+        "22",
         "",
         "생성물"
        ],
@@ -3587,6 +3594,13 @@
         "미분류"
        ],
        [
+        "`docs/reports/2026-12-07-growth-baseline.md`",
+        "3.4",
+        "30",
+        "",
+        "미분류"
+       ],
+       [
         "`docs/reports/collection-system-develop-brief.md`",
         "6.5",
         "69",
@@ -3693,8 +3707,8 @@
        ],
        [
         "`docs/textbook/90-부록-자동생성.md`",
-        "153.1",
-        "891",
+        "153.8",
+        "893",
         "",
         "생성물"
        ],
@@ -4321,6 +4335,10 @@
        [
         "`tests/governance.test.mjs`",
         "24"
+       ],
+       [
+        "`tests/growth.test.mjs`",
+        "2"
        ],
        [
         "`tests/guard-matrix.test.mjs`",
@@ -5667,8 +5685,8 @@
         "`^DEC-\\d{4}$`",
         "rebuild 6c (계획 기록 — 결정, 순번)",
         "`rebuild/state/plans.jsonl`",
-        "4564 · 99 · 464",
-        "306 · 없음 4"
+        "4598 · 100 · 467",
+        "307 · 없음 4"
        ],
        [
         "`assay_stage`",
@@ -5678,7 +5696,7 @@
         "측정법 계획 (rebuild/state.mjs PLANS.assay — 단계 순번)",
         "`rebuild/state/plans.jsonl`",
         "0 · 0 · 0",
-        "306 · 없음 0"
+        "307 · 없음 0"
        ],
        [
         "`permission`",
@@ -5698,7 +5716,7 @@
         "계산 — CHANGES.md 의 행을 아래(가장 오래된 행)부터 센 순번. 행은 맨 위에 더하기만 하므로 번호가 바뀌지 않는다",
         "`CHANGES.md`",
         "94 · 40 · 2",
-        "356 · 없음 0"
+        "357 · 없음 0"
        ],
        [
         "`code_head`",
@@ -5717,8 +5735,8 @@
         "`^PLAN-(?:\\d{3}[ap]?|H\\d{2})$`",
         "rebuild 6c (계획 기록 — 원래 순번에서 계산: 12A→a · 50′→p · (보류)→H)",
         "`rebuild/state/plans.jsonl`",
-        "6281 · 140 · 370",
-        "306 · 없음 5"
+        "6325 · 140 · 374",
+        "307 · 없음 5"
        ],
        [
         "`plan_stage`",
@@ -5728,7 +5746,7 @@
         "rebuild 6c (계획 기록 — 재건 단계 순번에서: 5a→05a · 0′→00p · 5b″→05bpp)",
         "`rebuild/state/plans.jsonl`",
         "1677 · 43 · 133",
-        "306 · 없음 1"
+        "307 · 없음 1"
        ],
        [
         "`plan_direction`",
@@ -5738,7 +5756,7 @@
         "rebuild 6c (계획 기록 — 나아갈 방향, 순번)",
         "`rebuild/state/plans.jsonl`",
         "103 · 12 · 19",
-        "306 · 없음 1"
+        "307 · 없음 1"
        ],
        [
         "`test`",
@@ -6081,8 +6099,8 @@
       "rows": [
        [
         "공통 `common`",
-        "418",
-        "8935.4"
+        "420",
+        "8951.6"
        ],
        [
         "정보 작성 `author`",
@@ -6096,8 +6114,8 @@
        ],
        [
         "디벨롭 `develop`",
-        "222",
-        "2793.6"
+        "223",
+        "2796.6"
        ],
        [
         "적분장 `field`",
@@ -6106,8 +6124,8 @@
        ],
        [
         "점검·검증 `inspect`",
-        "137",
-        "2184.3"
+        "138",
+        "2187.7"
        ]
       ]
      }
@@ -6129,8 +6147,8 @@
        [
         "`rebuild/**`",
         "common",
-        "52",
-        "6879.8",
+        "53",
+        "6890.1",
         "재건 관리 — 모든 모드가 읽기만"
        ],
        [
@@ -6346,8 +6364,8 @@
        [
         "`tests/**`",
         "develop",
-        "91",
-        "829.6",
+        "92",
+        "832.0",
         "시험"
        ],
        [
@@ -6367,15 +6385,15 @@
        [
         "`docs/reports/**`",
         "inspect",
-        "127",
-        "1802.9",
+        "128",
+        "1806.3",
         "보고서 — 읽기·점검"
        ],
        [
         "`docs/textbook/**`",
         "common",
         "12",
-        "530.8",
+        "532.6",
         "교과서 — 재건으로 읽기 모드가 대신할 글"
        ],
        [
@@ -6388,8 +6406,8 @@
        [
         "`docs/**`",
         "common",
-        "312",
-        "1006.7",
+        "313",
+        "1010.7",
         "안내 문서"
        ],
        [
@@ -6403,7 +6421,7 @@
         "`CHANGES.md`",
         "develop",
         "1",
-        "370.0",
+        "370.6",
         "변경 기록"
        ],
        [
@@ -10920,18 +10938,18 @@
        [
         "L2",
         "`code:tests`",
-        "60",
+        "61",
         "27",
         "1",
-        "32"
+        "33"
        ],
        [
         "L2",
         "`code:tools`",
-        "18",
+        "19",
         "7",
         "6",
-        "8"
+        "9"
        ],
        [
         "L2",
@@ -11097,11 +11115,11 @@
      }
     ],
     "text": [
-     "원본: `docs/textbook/storage-map.json`(구역·자리) · `rebuild/rules/rules.jsonl`(규칙의 where) · `rebuild/state/plans.jsonl`(열린 작업). 이름 하나로 적힌 자리(* 없는 것 210)만 센다. **연결 없음**은 결함이 아니라 후보다 — 닿는 규칙이나 계획이 있으면 where·결과에 경로를 적는다. 자리마다 자세히: `node rebuild/probe.mjs <파일>` · 새 파일: `node rebuild/probe.mjs --new`"
+     "원본: `docs/textbook/storage-map.json`(구역·자리) · `rebuild/rules/rules.jsonl`(규칙의 where) · `rebuild/state/plans.jsonl`(열린 작업). 이름 하나로 적힌 자리(* 없는 것 212)만 센다. **연결 없음**은 결함이 아니라 후보다 — 닿는 규칙이나 계획이 있으면 where·결과에 경로를 적는다. 자리마다 자세히: `node rebuild/probe.mjs <파일>` · 새 파일: `node rebuild/probe.mjs --new`"
     ]
    },
    {
-    "heading": "연결 없는 자리 (106)",
+    "heading": "연결 없는 자리 (108)",
     "tables": [],
     "text": [
      "- `code:compiler`: `compiler/obs_operator.js` · `compiler/detmath.js` · `compiler/tape.js`",
@@ -11111,8 +11129,8 @@
      "- `code:judicial`: `judicial/dependency.js` · `judicial/fault.js` · `judicial/engine_gap.js` · `judicial/stats.js` · `judicial/qual_graph.js` · `judicial/claims.js` · `judicial/stiffness.js`",
      "- `code:mcp`: `mcp/run.mjs` · `mcp/kinetics_search.mjs`",
      "- `code:migration`: `migrations/010-v10-to-v12-values.js` · `migrations/002-id-map.json`",
-     "- `code:tests`: `tests/dictionary_seal.test.mjs` · `tests/enforcement_gaps.test.mjs` · `tests/transitions.test.mjs` · `tests/supervise.test.mjs` · `tests/supervise_report.test.mjs` · `tests/affected.test.mjs` · `tests/mcp_run.test.mjs` · `tests/mcp_config.test.mjs` · `tests/kinetics_search.test.mjs` · `tests/gap_schema.test.mjs` · `tests/retraction_propagation.test.mjs` · `tests/dose_slope.test.mjs` · `tests/qual_compare.test.mjs` · `tests/qual_graph.test.mjs` · `tests/qualitative.test.mjs` · `tests/engine_reference.test.mjs` · `tests/propensity.test.mjs` · `tests/engine_gap.test.mjs` · `tests/telomere.test.mjs` · `tests/clock.test.mjs` · `tests/bench_engine.js` · `tests/fingerprint.js` · `tests/detmath.test.mjs` · `tests/collection_audit.test.mjs` · `tests/conservation.test.mjs` · `tests/bench_index.js` · `tests/runbook.test.mjs` · `tests/fixtures/brenda/km-sample.xml` · `tests/fixtures/augment/README.md` · `tests/changes-draft.test.mjs` · `tests/merge-check.test.mjs` · `tests/plan-import-sources.test.mjs`",
-     "- `code:tools`: `viewer.html` · `rebuild/index.mjs` · `rebuild/read.mjs` · `rebuild/render.mjs` · `rebuild/regen.mjs` · `rebuild/plan-import.mjs` · `rebuild/changes-draft.mjs` · `rebuild/merge-check.mjs`",
+     "- `code:tests`: `tests/dictionary_seal.test.mjs` · `tests/enforcement_gaps.test.mjs` · `tests/transitions.test.mjs` · `tests/growth.test.mjs` · `tests/supervise.test.mjs` · `tests/supervise_report.test.mjs` · `tests/affected.test.mjs` · `tests/mcp_run.test.mjs` · `tests/mcp_config.test.mjs` · `tests/kinetics_search.test.mjs` · `tests/gap_schema.test.mjs` · `tests/retraction_propagation.test.mjs` · `tests/dose_slope.test.mjs` · `tests/qual_compare.test.mjs` · `tests/qual_graph.test.mjs` · `tests/qualitative.test.mjs` · `tests/engine_reference.test.mjs` · `tests/propensity.test.mjs` · `tests/engine_gap.test.mjs` · `tests/telomere.test.mjs` · `tests/clock.test.mjs` · `tests/bench_engine.js` · `tests/fingerprint.js` · `tests/detmath.test.mjs` · `tests/collection_audit.test.mjs` · `tests/conservation.test.mjs` · `tests/bench_index.js` · `tests/runbook.test.mjs` · `tests/fixtures/brenda/km-sample.xml` · `tests/fixtures/augment/README.md` · `tests/changes-draft.test.mjs` · `tests/merge-check.test.mjs` · `tests/plan-import-sources.test.mjs`",
+     "- `code:tools`: `viewer.html` · `rebuild/index.mjs` · `rebuild/read.mjs` · `rebuild/render.mjs` · `rebuild/growth.mjs` · `rebuild/regen.mjs` · `rebuild/plan-import.mjs` · `rebuild/changes-draft.mjs` · `rebuild/merge-check.mjs`",
      "- `doc:history`: `DESIGN-v4.md` · `FEATURES.md`",
      "- `doc:scenario`: `examples/scenarios/subjects.json`",
      "- `doc:spec`: `SCHEMA.md` · `README.md` · `docs/design/scaling-limits.md` · `data/fetched/README.md` · `docs/PROMPTS.md` · `docs/RUNBOOK.md` · `docs/project-overview.md`",
