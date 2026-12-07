@@ -94,7 +94,7 @@
 
 ## 끝난 것
 
-- build: 53 / 140
+- build: 54 / 141
 - rebuild: 39 / 42
 - assay: 1 / 17
 

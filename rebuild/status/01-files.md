@@ -7,10 +7,10 @@
 | 폴더 | 파일 | KB |
 |---|---|---|
 | data | 483 | 16696.4 |
-| rebuild | 53 | 6890.1 |
-| docs | 476 | 3701.0 |
-| (최상위) | 19 | 1040.3 |
-| tests | 121 | 867.7 |
+| rebuild | 54 | 6902.8 |
+| docs | 478 | 3707.3 |
+| (최상위) | 19 | 1040.9 |
+| tests | 122 | 871.3 |
 | workspace | 98 | 682.8 |
 | judicial | 37 | 657.9 |
 | attestations | 1 | 299.0 |
@@ -33,12 +33,12 @@
 | `data/fetched/uniprot/P04637.json` | 854.2 |
 | `data/db.json` | 696.6 |
 | `data/log/genesis-db.json` | 608.9 |
-| `rebuild/state/plan-log.jsonl` | 503.7 |
-| `rebuild/state/plans.jsonl` | 460.2 |
+| `rebuild/state/plan-log.jsonl` | 505.3 |
+| `rebuild/state/plans.jsonl` | 462.8 |
 | `data/fetched/consensus/uniprot/P61769.json` | 390.5 |
 | `data/fetched/uniprot/P61769.json` | 390.5 |
 | `rebuild/rules/changes.jsonl` | 374.9 |
-| `CHANGES.md` | 370.6 |
+| `CHANGES.md` | 371.3 |
 | `data/fetched/consensus/uniprot/P04439.json` | 314.5 |
 | `data/fetched/uniprot/P04439.json` | 314.5 |
 | `attestations/registry.json` | 299.0 |
@@ -49,7 +49,7 @@
 | `judicial/judicial.js` | 202.0 |
 | `docs/reports/2026-10-23-constraints-tests-inventory.md` | 188.8 |
 | `data/assumptions.jsonl` | 182.3 |
-| `docs/textbook/storage-map.json` | 180.3 |
+| `docs/textbook/storage-map.json` | 181.4 |
 | `data/fetched/consensus/uniprot/P62877.json` | 179.6 |
 | `data/fetched/uniprot/P62877.json` | 179.6 |
 | `rebuild/rules/rules.jsonl` | 178.1 |

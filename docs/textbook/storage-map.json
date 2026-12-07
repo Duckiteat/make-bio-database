@@ -1673,6 +1673,20 @@
       ]
     },
     {
+      "path": "tests/routes.test.mjs",
+      "class": "verification",
+      "format": "node:test",
+      "writer": "사람·AI",
+      "readers": "node --test tests/*.test.mjs",
+      "interpret": "경로 지도 겹쳐 보기 시험 (PLAN-136) — 이름 대조 · 모호하면 고르지 않음 · 빈칸 넷 · computed 값은 상수 아님.",
+      "level": "L2",
+      "area": "code:tests",
+      "write_keys": [
+        "session:develop",
+        "session:field"
+      ]
+    },
+    {
       "path": "tests/supervise.test.mjs",
       "class": "verification",
       "format": "node:test",
@@ -3066,6 +3080,19 @@
       "writer": "사람·AI",
       "readers": "사람·AI · tests/growth.test.mjs",
       "interpret": "성장 속도 기준선 (PLAN-119 · DEC-0096 0 단계) — git 기록과 계획 장부에서 주마다 과학 축(T · D · O · 실측 상수 · 도장 · L) 순증 · 과학 대 개발 커밋 · 병합 · 사용자 결정을 센다. 읽기만. PLAN-133 이 같은 명령으로 다시 잰다.",
+      "level": "L2",
+      "area": "code:tools",
+      "write_keys": [
+        "session:develop"
+      ]
+    },
+    {
+      "path": "rebuild/routes.mjs",
+      "class": "management",
+      "format": "Node 스크립트 + 모듈 ([경로.json] [--json] / 순수 — indexDb · overlay · render)",
+      "writer": "사람·AI",
+      "readers": "사람·AI · tests/routes.test.mjs",
+      "interpret": "경로 지도 겹쳐 보기 (PLAN-136 · DEC-0105) — studyboard views/routes.json 의 관계 · 작동 단계를 db 에 겹쳐 빈칸(연결 · 기전 단계 · 실측 상수 · 정의 후보)을 낸다. 읽기만 — 경로는 근거가 아니라 할 일 목록.",
       "level": "L2",
       "area": "code:tools",
       "write_keys": [

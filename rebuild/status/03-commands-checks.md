@@ -116,6 +116,7 @@
 | `tests/rejections.test.mjs` | 3 |
 | `tests/reliability_criteria.test.mjs` | 12 |
 | `tests/retraction_propagation.test.mjs` | 4 |
+| `tests/routes.test.mjs` | 2 |
 | `tests/rules.test.mjs` | 125 |
 | `tests/runbook.test.mjs` | 5 |
 | `tests/rust_engine.test.mjs` | 8 |
