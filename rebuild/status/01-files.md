@@ -7,8 +7,8 @@
 | 폴더 | 파일 | KB |
 |---|---|---|
 | data | 483 | 16696.4 |
-| rebuild | 38 | 6813.8 |
-| docs | 473 | 3688.0 |
+| rebuild | 38 | 6815.0 |
+| docs | 474 | 3690.2 |
 | (최상위) | 19 | 1038.5 |
 | tests | 120 | 864.0 |
 | workspace | 98 | 682.8 |
@@ -34,7 +34,7 @@
 | `data/db.json` | 696.6 |
 | `data/log/genesis-db.json` | 608.9 |
 | `rebuild/state/plan-log.jsonl` | 502.8 |
-| `rebuild/state/plans.jsonl` | 457.3 |
+| `rebuild/state/plans.jsonl` | 458.4 |
 | `data/fetched/consensus/uniprot/P61769.json` | 390.5 |
 | `data/fetched/uniprot/P61769.json` | 390.5 |
 | `rebuild/rules/changes.jsonl` | 374.9 |

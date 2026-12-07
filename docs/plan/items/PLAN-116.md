@@ -77,3 +77,4 @@
 - [DEC-0094](../decisions/DEC-0094.md) 2026-11-24 CI 구역 점검 — 선언(영수증) 없는 커밋은 AI 로 봄, 예외는 GitHub 이 검증한 사람 계정 서명뿐
 - [DEC-0095](../decisions/DEC-0095.md) 2026-11-24 훅을 끄는 자리(.claude/settings.local.json · .claude/hooks/**)는 어느 모드도 못 쓴다 · 운영 규칙 넷(PR 은 봇이 연다 · 마지막 커밋은 봇 · Merge commit · Codespaces 에서만 고침)
 - [DEC-0097](../decisions/DEC-0097.md) 2026-11-24 보안 셋 섞기 — fail-closed · CODEOWNERS 는 이 브랜치의 적용분(d600490), ci-zone 은 DEC-0094(사람 서명 커밋만 사람)로 다시, 묶음 5(훅을 끄는 자리)는 이 브랜치에 맞춰 다시
+- [DEC-0103](../decisions/DEC-0103.md) 2026-12-07 AI 판정자는 좁히기만 — 보류 · 재작업 · 거부 권고만, 통과 · 승인은 코드와 사람
