@@ -291,7 +291,7 @@
 | `docs/plan/items/PLAN-117.md` | 6.1 | 32 |  | 생성물 |
 | `docs/plan/items/PLAN-118.md` | 6.2 | 34 |  | 생성물 |
 | `docs/plan/items/PLAN-119.md` | 2.6 | 24 |  | 생성물 |
-| `docs/plan/items/PLAN-120.md` | 2.0 | 23 |  | 생성물 |
+| `docs/plan/items/PLAN-120.md` | 3.9 | 25 |  | 생성물 |
 | `docs/plan/items/PLAN-121.md` | 3.8 | 32 |  | 생성물 |
 | `docs/plan/items/PLAN-122.md` | 4.1 | 33 |  | 생성물 |
 | `docs/plan/items/PLAN-123.md` | 3.2 | 32 |  | 생성물 |
@@ -471,6 +471,7 @@
 | `docs/reports/2026-11-24-security-bundles-check.md` | 3.0 | 12 |  | 미분류 |
 | `docs/reports/2026-11-25-human-signing-key-setup.md` | 3.6 | 43 |  | 미분류 |
 | `docs/reports/2026-12-07-growth-baseline.md` | 3.4 | 30 |  | 미분류 |
+| `docs/reports/2026-12-07-orchestrator-design-review.md` | 27.8 | 140 |  | 미분류 |
 | `docs/reports/collection-system-develop-brief.md` | 6.5 | 69 |  | 미분류 |
 | `docs/reports/mhc-dc-maturation-lps-fate.md` | 8.6 | 102 |  | 미분류 |
 | `docs/reports/project-management-system-audit.md` | 40.3 | 477 |  | 미분류 |
