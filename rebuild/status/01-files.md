@@ -7,9 +7,9 @@
 | 폴더 | 파일 | KB |
 |---|---|---|
 | data | 483 | 16696.4 |
-| rebuild | 54 | 6902.8 |
-| docs | 478 | 3707.3 |
-| (최상위) | 19 | 1040.9 |
+| rebuild | 54 | 6912.6 |
+| docs | 481 | 3748.4 |
+| (최상위) | 19 | 1041.6 |
 | tests | 122 | 871.3 |
 | workspace | 98 | 682.8 |
 | judicial | 37 | 657.9 |
@@ -33,12 +33,12 @@
 | `data/fetched/uniprot/P04637.json` | 854.2 |
 | `data/db.json` | 696.6 |
 | `data/log/genesis-db.json` | 608.9 |
-| `rebuild/state/plan-log.jsonl` | 505.3 |
-| `rebuild/state/plans.jsonl` | 462.8 |
+| `rebuild/state/plan-log.jsonl` | 511.2 |
+| `rebuild/state/plans.jsonl` | 466.6 |
 | `data/fetched/consensus/uniprot/P61769.json` | 390.5 |
 | `data/fetched/uniprot/P61769.json` | 390.5 |
 | `rebuild/rules/changes.jsonl` | 374.9 |
-| `CHANGES.md` | 371.3 |
+| `CHANGES.md` | 372.0 |
 | `data/fetched/consensus/uniprot/P04439.json` | 314.5 |
 | `data/fetched/uniprot/P04439.json` | 314.5 |
 | `attestations/registry.json` | 299.0 |

@@ -20,3 +20,4 @@
 ## 닿는 결정
 
 - [DEC-0105](../decisions/DEC-0105.md) 2026-12-07 studyboard 경로 지도를 기전 연결의 길로 — 근거가 아니라 할 일 목록, db 에는 그대로 author → inspect → 도장
+- [DEC-0106](../decisions/DEC-0106.md) 2026-12-07 PLAN-120 재검토 뒤 — 과학 먼저/나란히 · H-4 통합 run · H-11 고친 판만 v1 입력 · done_checks 는 실행 세션 밖에서

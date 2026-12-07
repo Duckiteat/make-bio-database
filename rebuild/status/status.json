@@ -13,7 +13,7 @@
       "rows": [
        [
         "저장소 파일 (관리 파일 제외)",
-        "1406 개 · 31786.8 KB"
+        "1409 개 · 31838.4 KB"
        ],
        [
         "입구 문서 1 곳 합",
@@ -25,11 +25,11 @@
        ],
        [
         "문서(.md, data·tests·rebuild 밖)",
-        "524 개 · 4292.9 KB"
+        "527 개 · 4334.8 KB"
        ],
        [
         "아직 분류하지 않은 문서",
-        "139 개 · 1578.5 KB"
+        "141 개 · 1609.7 KB"
        ],
        [
         "장부 단위",
@@ -118,17 +118,17 @@
        [
         "rebuild",
         "54",
-        "6902.8"
+        "6912.6"
        ],
        [
         "docs",
-        "478",
-        "3707.3"
+        "481",
+        "3748.4"
        ],
        [
         "(최상위)",
         "19",
-        "1040.9"
+        "1041.6"
        ],
        [
         "tests",
@@ -231,11 +231,11 @@
        ],
        [
         "`rebuild/state/plan-log.jsonl`",
-        "505.3"
+        "511.2"
        ],
        [
         "`rebuild/state/plans.jsonl`",
-        "462.8"
+        "466.6"
        ],
        [
         "`data/fetched/consensus/uniprot/P61769.json`",
@@ -251,7 +251,7 @@
        ],
        [
         "`CHANGES.md`",
-        "371.3"
+        "372.0"
        ],
        [
         "`data/fetched/consensus/uniprot/P04439.json`",
@@ -417,8 +417,8 @@
        ],
        [
         "`CHANGES.md`",
-        "371.3",
-        "365",
+        "372.0",
+        "366",
         "",
         "분류됨 1"
        ],
@@ -669,8 +669,8 @@
        ],
        [
         "`docs/plan/ORDER.md`",
-        "41.0",
-        "123",
+        "43.5",
+        "125",
         "",
         "생성물"
        ],
@@ -683,8 +683,8 @@
        ],
        [
         "`docs/plan/build.md`",
-        "63.4",
-        "560",
+        "63.7",
+        "561",
         "",
         "생성물"
        ],
@@ -1364,6 +1364,13 @@
         "`docs/plan/decisions/DEC-0105.md`",
         "1.7",
         "13",
+        "",
+        "생성물"
+       ],
+       [
+        "`docs/plan/decisions/DEC-0106.md`",
+        "2.3",
+        "16",
         "",
         "생성물"
        ],
@@ -2293,8 +2300,8 @@
        ],
        [
         "`docs/plan/items/PLAN-112.md`",
-        "3.8",
-        "30",
+        "4.6",
+        "33",
         "",
         "생성물"
        ],
@@ -2349,22 +2356,22 @@
        ],
        [
         "`docs/plan/items/PLAN-120.md`",
-        "2.0",
-        "23",
+        "4.1",
+        "26",
         "",
         "생성물"
        ],
        [
         "`docs/plan/items/PLAN-121.md`",
-        "3.8",
-        "32",
+        "4.0",
+        "33",
         "",
         "생성물"
        ],
        [
         "`docs/plan/items/PLAN-122.md`",
-        "4.1",
-        "33",
+        "4.3",
+        "34",
         "",
         "생성물"
        ],
@@ -2377,8 +2384,8 @@
        ],
        [
         "`docs/plan/items/PLAN-124.md`",
-        "1.9",
-        "22",
+        "3.4",
+        "32",
         "",
         "생성물"
        ],
@@ -2461,8 +2468,8 @@
        ],
        [
         "`docs/plan/items/PLAN-136.md`",
-        "2.1",
-        "22",
+        "2.3",
+        "23",
         "",
         "생성물"
        ],
@@ -3608,9 +3615,23 @@
         "미분류"
        ],
        [
+        "`docs/reports/2026-12-07-d000051-experiment-candidates.md`",
+        "3.4",
+        "21",
+        "",
+        "미분류"
+       ],
+       [
         "`docs/reports/2026-12-07-growth-baseline.md`",
         "3.4",
         "30",
+        "",
+        "미분류"
+       ],
+       [
+        "`docs/reports/2026-12-07-orchestrator-design-review.md`",
+        "27.8",
+        "140",
         "",
         "미분류"
        ],
@@ -5453,7 +5474,7 @@
         "`model.ID_RE.D`",
         "legislative merge (meta.next.D)",
         "`data/db.json#senses`",
-        "12168 · 223 · 350",
+        "12174 · 223 · 353",
         "212 · 없음 11"
        ],
        [
@@ -5693,7 +5714,7 @@
         "`^RULE-\\d{4}$`",
         "rebuild 5 단계 (규칙 장부)",
         "`rebuild/rules/rules.jsonl`",
-        "7039 · 556 · 267",
+        "7046 · 556 · 269",
         "553 · 없음 3"
        ],
        [
@@ -5703,8 +5724,8 @@
         "`^DEC-\\d{4}$`",
         "rebuild 6c (계획 기록 — 결정, 순번)",
         "`rebuild/state/plans.jsonl`",
-        "4620 · 101 · 470",
-        "309 · 없음 4"
+        "4713 · 102 · 473",
+        "310 · 없음 4"
        ],
        [
         "`assay_stage`",
@@ -5714,7 +5735,7 @@
         "측정법 계획 (rebuild/state.mjs PLANS.assay — 단계 순번)",
         "`rebuild/state/plans.jsonl`",
         "0 · 0 · 0",
-        "309 · 없음 0"
+        "310 · 없음 0"
        ],
        [
         "`permission`",
@@ -5734,7 +5755,7 @@
         "계산 — CHANGES.md 의 행을 아래(가장 오래된 행)부터 센 순번. 행은 맨 위에 더하기만 하므로 번호가 바뀌지 않는다",
         "`CHANGES.md`",
         "94 · 40 · 2",
-        "358 · 없음 0"
+        "359 · 없음 0"
        ],
        [
         "`code_head`",
@@ -5753,8 +5774,8 @@
         "`^PLAN-(?:\\d{3}[ap]?|H\\d{2})$`",
         "rebuild 6c (계획 기록 — 원래 순번에서 계산: 12A→a · 50′→p · (보류)→H)",
         "`rebuild/state/plans.jsonl`",
-        "6350 · 141 · 378",
-        "309 · 없음 5"
+        "6662 · 141 · 381",
+        "310 · 없음 5"
        ],
        [
         "`plan_stage`",
@@ -5763,8 +5784,8 @@
         "`^STG-\\d{2}[a-z]?p{0,3}$`",
         "rebuild 6c (계획 기록 — 재건 단계 순번에서: 5a→05a · 0′→00p · 5b″→05bpp)",
         "`rebuild/state/plans.jsonl`",
-        "1677 · 43 · 133",
-        "309 · 없음 1"
+        "1709 · 43 · 133",
+        "310 · 없음 1"
        ],
        [
         "`plan_direction`",
@@ -5774,7 +5795,7 @@
         "rebuild 6c (계획 기록 — 나아갈 방향, 순번)",
         "`rebuild/state/plans.jsonl`",
         "103 · 12 · 19",
-        "309 · 없음 1"
+        "310 · 없음 1"
        ],
        [
         "`test`",
@@ -6117,8 +6138,8 @@
       "rows": [
        [
         "공통 `common`",
-        "423",
-        "8970.7"
+        "424",
+        "8990.3"
        ],
        [
         "정보 작성 `author`",
@@ -6133,7 +6154,7 @@
        [
         "디벨롭 `develop`",
         "224",
-        "2800.8"
+        "2801.5"
        ],
        [
         "적분장 `field`",
@@ -6142,8 +6163,8 @@
        ],
        [
         "점검·검증 `inspect`",
-        "138",
-        "2187.7"
+        "140",
+        "2218.8"
        ]
       ]
      }
@@ -6166,7 +6187,7 @@
         "`rebuild/**`",
         "common",
         "54",
-        "6902.8",
+        "6912.6",
         "재건 관리 — 모든 모드가 읽기만"
        ],
        [
@@ -6403,8 +6424,8 @@
        [
         "`docs/reports/**`",
         "inspect",
-        "128",
-        "1806.3",
+        "130",
+        "1837.5",
         "보고서 — 읽기·점검"
        ],
        [
@@ -6424,8 +6445,8 @@
        [
         "`docs/**`",
         "common",
-        "315",
-        "1015.3",
+        "316",
+        "1025.2",
         "안내 문서"
        ],
        [
@@ -6439,7 +6460,7 @@
         "`CHANGES.md`",
         "develop",
         "1",
-        "371.3",
+        "372.0",
         "변경 기록"
        ],
        [
@@ -10966,8 +10987,8 @@
         "`code:tools`",
         "20",
         "7",
-        "6",
-        "10"
+        "7",
+        "9"
        ],
        [
         "L2",
@@ -11137,7 +11158,7 @@
     ]
    },
    {
-    "heading": "연결 없는 자리 (110)",
+    "heading": "연결 없는 자리 (109)",
     "tables": [],
     "text": [
      "- `code:compiler`: `compiler/obs_operator.js` · `compiler/detmath.js` · `compiler/tape.js`",
@@ -11148,7 +11169,7 @@
      "- `code:mcp`: `mcp/run.mjs` · `mcp/kinetics_search.mjs`",
      "- `code:migration`: `migrations/010-v10-to-v12-values.js` · `migrations/002-id-map.json`",
      "- `code:tests`: `tests/dictionary_seal.test.mjs` · `tests/enforcement_gaps.test.mjs` · `tests/transitions.test.mjs` · `tests/growth.test.mjs` · `tests/routes.test.mjs` · `tests/supervise.test.mjs` · `tests/supervise_report.test.mjs` · `tests/affected.test.mjs` · `tests/mcp_run.test.mjs` · `tests/mcp_config.test.mjs` · `tests/kinetics_search.test.mjs` · `tests/gap_schema.test.mjs` · `tests/retraction_propagation.test.mjs` · `tests/dose_slope.test.mjs` · `tests/qual_compare.test.mjs` · `tests/qual_graph.test.mjs` · `tests/qualitative.test.mjs` · `tests/engine_reference.test.mjs` · `tests/propensity.test.mjs` · `tests/engine_gap.test.mjs` · `tests/telomere.test.mjs` · `tests/clock.test.mjs` · `tests/bench_engine.js` · `tests/fingerprint.js` · `tests/detmath.test.mjs` · `tests/collection_audit.test.mjs` · `tests/conservation.test.mjs` · `tests/bench_index.js` · `tests/runbook.test.mjs` · `tests/fixtures/brenda/km-sample.xml` · `tests/fixtures/augment/README.md` · `tests/changes-draft.test.mjs` · `tests/merge-check.test.mjs` · `tests/plan-import-sources.test.mjs`",
-     "- `code:tools`: `viewer.html` · `rebuild/index.mjs` · `rebuild/read.mjs` · `rebuild/render.mjs` · `rebuild/growth.mjs` · `rebuild/routes.mjs` · `rebuild/regen.mjs` · `rebuild/plan-import.mjs` · `rebuild/changes-draft.mjs` · `rebuild/merge-check.mjs`",
+     "- `code:tools`: `viewer.html` · `rebuild/index.mjs` · `rebuild/read.mjs` · `rebuild/render.mjs` · `rebuild/routes.mjs` · `rebuild/regen.mjs` · `rebuild/plan-import.mjs` · `rebuild/changes-draft.mjs` · `rebuild/merge-check.mjs`",
      "- `doc:history`: `DESIGN-v4.md` · `FEATURES.md`",
      "- `doc:scenario`: `examples/scenarios/subjects.json`",
      "- `doc:spec`: `SCHEMA.md` · `README.md` · `docs/design/scaling-limits.md` · `data/fetched/README.md` · `docs/PROMPTS.md` · `docs/RUNBOOK.md` · `docs/project-overview.md`",

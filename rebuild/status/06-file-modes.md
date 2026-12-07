@@ -8,18 +8,18 @@
 
 | 모드 | 파일 | KB |
 |---|---|---|
-| 공통 `common` | 423 | 8970.7 |
+| 공통 `common` | 424 | 8990.3 |
 | 정보 작성 `author` | 576 | 17539.9 |
 | 기초시험 `baseline` | 45 | 287.8 |
-| 디벨롭 `develop` | 224 | 2800.8 |
+| 디벨롭 `develop` | 224 | 2801.5 |
 | 적분장 `field` | 0 | 0.0 |
-| 점검·검증 `inspect` | 138 | 2187.7 |
+| 점검·검증 `inspect` | 140 | 2218.8 |
 
 ## 규칙별
 
 | 형식 | 모드 | 파일 | KB | 왜 |
 |---|---|---|---|---|
-| `rebuild/**` | common | 54 | 6902.8 | 재건 관리 — 모든 모드가 읽기만 |
+| `rebuild/**` | common | 54 | 6912.6 | 재건 관리 — 모든 모드가 읽기만 |
 | `data/fetched/**` | author | 405 | 13954.0 | 수신함 — 정보 작성·수집이 받는다 (점검·검증이 대조) |
 | `data/db.json` | author | 1 | 696.6 | 지식 원본 — 패치·관문으로만 |
 | `data/patches/**` | author | 71 | 1082.5 | 병합 기록 |
@@ -53,12 +53,12 @@
 | `tests/**` | develop | 93 | 835.5 | 시험 |
 | `viewer.html` | inspect | 1 | 33.7 | 화면 — 사람이 읽는 자리 |
 | `index.html` | inspect | 1 | 33.7 | 화면 복사본 |
-| `docs/reports/**` | inspect | 128 | 1806.3 | 보고서 — 읽기·점검 |
+| `docs/reports/**` | inspect | 130 | 1837.5 | 보고서 — 읽기·점검 |
 | `docs/textbook/**` | common | 12 | 534.4 | 교과서 — 재건으로 읽기 모드가 대신할 글 |
 | `docs/design/**` | common | 23 | 351.3 | 설계 문서 — 장부 단위가 모드를 따로 가짐 |
-| `docs/**` | common | 315 | 1015.3 | 안내 문서 |
+| `docs/**` | common | 316 | 1025.2 | 안내 문서 |
 | `limitations.md` | author | 1 | 95.5 | 한계 등록부 (생성물) |
-| `CHANGES.md` | develop | 1 | 371.3 | 변경 기록 |
+| `CHANGES.md` | develop | 1 | 372.0 | 변경 기록 |
 | `SCHEMA.md` | author | 1 | 112.6 | 형식 |
 | `*.md` | common | 4 | 65.0 | 최상위 문서 |
 | `.claude/**` | common | 13 | 95.3 | 도구 설정 |
