@@ -103,3 +103,34 @@ test('이름 붙이기 — 논리회로가 원인을 못 가르면 겉보기 농
   assert.equal(Q.attribute({ verdict: 'below_lod', why: 'x' }, r2).name, null);
   assert.equal(Q.attribute(q, null).name, 'apparent_concentration', '논리회로 판정이 없으면 0 칸');
 });
+
+// 곡선 모수 불확도 — 공분산을 역산 농도로 옮긴 곡선 갈래
+const P0 = { a: 0.08, b: 1.3, c: 120, d: 2.8 }, CONCS = [7.8, 15.6, 31.25, 62.5, 125, 250, 500, 1000];
+const rng = (seed) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+const gauss = (r) => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+const stdSet = (r, sd, reps) => [0, ...CONCS].map((x) => ({ conc: x, values: Array.from({ length: reps }, () => Q.f4(P0, x) + (r ? sd * gauss(r) : 0)) }));
+const ACC = { recovery: [0.5, 1.5], min_fraction: 0.5 }, BL = [0.079, 0.083, 0.077, 0.081];
+
+test('곡선 갈래 — 총 불확도 = 신호 갈래와 곡선 갈래의 제곱합, 흔들림 없는 표준이면 곡선 갈래 ≈ 0', () => {
+  const q = Q.quantify(Q.calibrate(FX), FX.samples.main);
+  assert.ok(q.conc_sd_curve > 0);
+  near(q.conc_sd, Math.hypot(q.conc_sd_signal, q.conc_sd_curve), 1e-12, '제곱합');
+  assert.match(q.why, /곡선/);
+  const clean = Q.quantify(Q.calibrate({ standards: stdSet(null, 0, 2), blanks: BL, acceptance: ACC }), { values: [Q.f4(P0, 100)], sd: 0.02 });
+  assert.ok(clean.conc_sd_curve < 1e-3 * clean.conc_sd_signal, `흔들림 없는 표준: ${clean.conc_sd_curve}`);
+});
+
+test('곡선 갈래 — 표준이 흩어질수록 · 반복이 적을수록 커진다', () => {
+  const at = (sd, reps) => Q.quantify(Q.calibrate({ standards: stdSet(rng(7), sd, reps), blanks: BL, acceptance: ACC }), { values: [Q.f4(P0, 100)], sd: 0.02 }).conc_sd_curve;
+  assert.ok(at(0.04, 2) > 2 * at(0.01, 2), '흩어짐');
+  assert.ok(at(0.02, 1) > at(0.02, 6), '반복 수');
+});
+
+test('곡선 갈래 — 표준을 다시 뽑아 맞춘 실제 퍼짐과 맞는다 (몬테카를로 대조)', () => {
+  const r = rng(42), sd = 0.03, reps = 2, y = Q.f4(P0, 100);
+  const pred = Q.quantify(Q.calibrate({ standards: stdSet(rng(1), sd, reps), blanks: BL, acceptance: ACC }), { values: [y], sd: 0.02 }).conc_sd_curve;
+  const xs = [];
+  for (let i = 0; i < 300; i++) { const fit = Q.fitCurve(stdSet(r, sd, reps)); const x = Q.inv4(fit.params, y); if (x !== null) xs.push(x); }
+  const m = xs.reduce((s, x) => s + x, 0) / xs.length, emp = Math.sqrt(xs.reduce((s, x) => s + (x - m) ** 2, 0) / (xs.length - 1));
+  near(pred, emp, 0.35, '예측 곡선 갈래 vs 실제 퍼짐');
+});

@@ -13,8 +13,10 @@
 //
 // 곡선: y = d + (a − d) / (1 + (x/c)^b)  (a = 0 에서의 신호, d = 무한에서의 신호, c = 변곡점, b = 기울기).
 //   맞춤은 Levenberg–Marquardt(수치 야코비안, c 는 로그로). 감소 곡선(경쟁형)도 같은 식.
-// 불확도: 신호의 표준편차를 곡선 기울기로 나눈다(델타 방법) — 점근선 근처에서 농도 불확도가 커지는 것이 그대로 드러난다.
-//   곡선 모수 자체의 불확도는 아직 넣지 않는다(한계 — 정량 판정은 하한 쪽으로 낙관적).
+// 불확도 (델타 방법, 두 갈래를 제곱합으로):
+//   신호 갈래 = 시료 신호 sd ÷ 그 농도의 곡선 기울기 — 점근선 근처에서 커진다.
+//   곡선 갈래 = 맞춤 모수 공분산 s²·(JᵀJ)⁻¹ 을 역산 농도의 모수 기울기로 옮김 — 표준이 적거나 흩어질수록, 표준이 없는 곳일수록 커진다.
+//   두 갈래는 독립으로 본다(시료와 표준의 반복 오차가 서로 다름). 판 위치 · 매트릭스 효과는 아직 없음(한계).
 // 외삽 금지: 합격한 표준의 최저 · 최고 농도 밖은 숫자를 내지 않고 '정량 범위 밖' 으로 판정한다.
 // 쓰기 · 엔진 실행 없음. 입력만 읽는 순수 함수.
 'use strict';
@@ -79,9 +81,15 @@ function fitCurve(standards) {
     }
     if (!stepped) break;
   }
-  const p = P(q), n = pts.length;
+  const p = P(q), n = pts.length, s2 = cur / Math.max(n - 4, 1);
   const ybar = mean(pts.map(([, y]) => y)), sst = pts.reduce((s, [, y]) => s + (y - ybar) ** 2, 0);
-  return { params: p, sse: cur, residual_sd: Math.sqrt(cur / Math.max(n - 4, 1)), r2: sst > 0 ? 1 - cur / sst : null, points: n };
+  // 모수 공분산 (맞춘 자리에서, 변환 모수 [a, log b, log c, d] 공간) — 특이하면 null(곡선 갈래를 낼 수 없음)
+  const J = pts.map(([x]) => q.map((_, k) => { const h = 1e-6 * Math.max(1, Math.abs(q[k])); const u = q.slice(), w = q.slice(); u[k] += h; w[k] -= h; return (f4(P(u), x) - f4(P(w), x)) / (2 * h); }));
+  const JtJ = q.map((_, i) => q.map((_, j) => J.reduce((s, row) => s + row[i] * row[j], 0)));
+  const inv = q.map((_, k) => solve(JtJ, q.map((_, i) => (i === k ? 1 : 0))));
+  const cov = inv.every(Boolean) ? inv.map((col) => col.map((v) => v * s2)) : null;
+  const se = cov ? { a: Math.sqrt(cov[0][0]), b: p.b * Math.sqrt(cov[1][1]), c: p.c * Math.sqrt(cov[2][2]), d: Math.sqrt(cov[3][3]) } : null;
+  return { params: p, q, cov, se, sse: cur, residual_sd: Math.sqrt(s2), r2: sst > 0 ? 1 - cur / sst : null, points: n };
 }
 
 // 곡선 + 바탕 + 기준 → 정량 가능한 범위
@@ -121,11 +129,28 @@ function quantify(cal, sample) {
   if ((y - cal.lod_signal) * dir <= 0) return Object.assign(base, { verdict: 'below_lod', why: `신호가 검출 한계 신호(${round(cal.lod_signal)}) 안 — 검출되지 않음` });
   const x = inv4(p, y);
   if (x === null) return Object.assign(base, { verdict: 'above_uloq', why: '신호가 곡선의 점근선을 넘음 — 역산 불가, 희석해서 다시' });
-  const g = Math.abs(slope4(p, x)), xsd = g > 0 ? sd / g : Infinity;
-  Object.assign(base, { conc: x, conc_sd: xsd, cv: xsd / x });
+  const g = Math.abs(slope4(p, x)), sdSignal = g > 0 ? sd / g : Infinity;
+  const sdCurve = curveSd(cal.fit, y);
+  const xsd = sdCurve === null ? sdSignal : Math.sqrt(sdSignal ** 2 + sdCurve ** 2);
+  Object.assign(base, { conc: x, conc_sd: xsd, conc_sd_signal: sdSignal, conc_sd_curve: sdCurve, cv: xsd / x });
   if (x < cal.lloq) return Object.assign(base, { verdict: 'below_lloq', why: `검출은 되었으나 최저 합격 표준(${cal.lloq}) 아래 — 숫자로 보고하지 않음` });
   if (x > cal.uloq) return Object.assign(base, { verdict: 'above_uloq', why: `최고 합격 표준(${cal.uloq}) 위 — 외삽하지 않음, 희석해서 다시` });
-  return Object.assign(base, { verdict: 'quantified', why: `농도 ${round(x)} ± ${round(xsd)} (신호 sd 를 곡선 기울기로 옮김)` });
+  const parts = sdCurve === null ? '신호 갈래만 — 곡선 공분산 없음' : `신호 ${round(sdSignal)} · 곡선 ${round(sdCurve)}`;
+  return Object.assign(base, { verdict: 'quantified', why: `농도 ${round(x)} ± ${round(xsd)} (${parts})` });
+}
+
+// 곡선 갈래 — 고정한 신호 y 에서 역산 농도를 변환 모수로 미분해 공분산을 옮긴다 (sqrt(gᵀ Σ g))
+function curveSd(fit, y) {
+  if (!fit.cov) return null;
+  const P = (v) => ({ a: v[0], b: Math.exp(v[1]), c: Math.exp(v[2]), d: v[3] });
+  const g = fit.q.map((_, k) => {
+    const h = 1e-6 * Math.max(1, Math.abs(fit.q[k])), u = fit.q.slice(), w = fit.q.slice(); u[k] += h; w[k] -= h;
+    const xu = inv4(P(u), y), xw = inv4(P(w), y);
+    return xu === null || xw === null ? NaN : (xu - xw) / (2 * h);
+  });
+  if (!g.every(Number.isFinite)) return null;
+  const v = g.reduce((s, gi, i) => s + gi * g.reduce((t, gj, j) => t + fit.cov[i][j] * gj, 0), 0);
+  return Math.sqrt(Math.max(v, 0));
 }
 
 // 숫자에 이름 붙이기 — 논리회로가 원인을 좁혔을 때만 '분석물 농도'
