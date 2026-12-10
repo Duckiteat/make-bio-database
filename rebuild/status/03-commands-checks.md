@@ -69,6 +69,7 @@
 | `tests/acceptance.test.mjs` | 10 |
 | `tests/affected.test.mjs` | 3 |
 | `tests/approval.test.mjs` | 14 |
+| `tests/assay_circuit.test.mjs` | 14 |
 | `tests/assays.test.mjs` | 4 |
 | `tests/assumptions.test.mjs` | 8 |
 | `tests/authority.test.mjs` | 5 |

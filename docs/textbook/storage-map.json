@@ -755,6 +755,22 @@
       ]
     },
     {
+      "path": "judicial/assay_circuit.js",
+      "class": "law",
+      "format": "Node CommonJS",
+      "writer": "사람·AI (사용자 요청 시, 테스트 필수)",
+      "readers": "tests/assay_circuit.test.mjs",
+      "interpret": "[사법] 측정법 논리회로 · 가설 검증 사다리(첫 판, 정성 구조만): 측정법을 단계 조각(규칙 on→emits · 숨은 원인 가정 hypothesis/alternative · 운반체)으로 조합(상호작용은 조각이 모두 있을 때만), 조건(주어진 상태 · 운반체 · 막는 규칙)마다 단조 닫힘으로 예측. 가정의 모든 부분집합 중 등록 관찰을 정확히 재현하는 극소 조합을 남겨 사다리 0 등록 · 1 신호(값−공시험 > k·sd) · 2 후보 여럿 · 3 좁힘 · 4 범위가 명시된 지지(가설만 남음 + 위험한 예측이 등록대로) · 보류(이름 없는 대안) · 미설명 · 판정 못 함(가정 상한). 남은 조합을 가르는 다음 대조군 제안. 사실(LIMS · QMS)은 가정을 고정.",
+      "node": "JUDICIAL_ASSAY_CIRCUIT",
+      "governance": "Judicial",
+      "refactor_strategy": "구조만 본다 — 효과 크기 · 인과 효과 식별은 정량 모형의 몫. 측정법 내용(조각 · 조건)은 명세가 가지고 코드에 영역 이름을 넣지 않는다. 가정 상한을 넘으면 판정하지 않고 드러낸다(조용히 자르지 않음). 판정은 언제나 등록된 대안 목록의 범위를 함께 낸다.",
+      "level": "L2",
+      "area": "code:judicial",
+      "write_keys": [
+        "session:develop"
+      ]
+    },
+    {
       "path": "judicial/claims.js",
       "class": "law",
       "format": "Node CommonJS",
@@ -2058,6 +2074,20 @@
       ]
     },
     {
+      "path": "tests/assay_circuit.test.mjs",
+      "class": "verification",
+      "format": "node:test",
+      "writer": "사람·AI",
+      "readers": "node --test tests/*.test.mjs, CI",
+      "interpret": "측정법 논리회로 — 예시 ELISA 회로와 합성 회로로: 조합 · 상호작용 · 판독 조각 재사용 · 사다리 0–4 · 기기 오차가 판정을 바꿈 · 가르지 못하는 대조군 · 이름 없는 대안 보류 · 미설명 · 사실 고정 · 관찰 철회로 사다리 내려감 · 등록 밖 관찰은 탐색 · 주장 층 · 탐색 상한.",
+      "level": "L2",
+      "area": "code:tests",
+      "write_keys": [
+        "session:develop",
+        "session:field"
+      ]
+    },
+    {
       "path": "tests/claims.test.mjs",
       "class": "verification",
       "format": "node:test",
@@ -2734,6 +2764,20 @@
       "writer": "사람·AI (새 방어 규칙을 더할 때 함께)",
       "readers": "tests/rejections.test.mjs",
       "interpret": "[거부 말뭉치] 반드시 거부되어야 하는 패치들 — 2026-10-10 레드팀 시험에서 성공했던 7 건과 막혔던 4 건. 규칙을 느슨하게 하면 이 중 하나가 통과해 버려서 빨개진다(SCHEMA §8M). 데이터베이스에 넣으면 안 되는 내용이다.",
+      "level": "L2",
+      "area": "code:tests",
+      "write_keys": [
+        "session:develop",
+        "session:field"
+      ]
+    },
+    {
+      "path": "tests/fixtures/assay_circuit/*.json",
+      "class": "verification",
+      "format": "JSON",
+      "writer": "사람·AI",
+      "readers": "tests/assay_circuit.test.mjs",
+      "interpret": "측정법 논리회로 시험용 예시 회로 명세(샌드위치 ELISA 등) — 데이터가 아니다(출처 · 판정 없음). 실제 측정법은 정보 작성 모드에서 출처와 함께.",
       "level": "L2",
       "area": "code:tests",
       "write_keys": [

@@ -1,0 +1,97 @@
+{
+  "_note": "예시 — 시험용 회로 명세. 데이터베이스의 내용이 아니다(출처 · 판정 없음). 샌드위치 ELISA 를 단계 조각으로 자르고, 고신호(OD450 높음)를 흉내 낼 수 있는 잘 알려진 대안 넷을 조각에 붙였다. 실제 측정법 장부에는 정보 작성 모드에서 출처와 함께 넣는다.",
+  "pieces": [
+    {
+      "id": "capture",
+      "label": "포획항체 코팅 · 차단",
+      "rules": [
+        { "id": "coat", "on": ["plate:capture_ab"], "emits": ["well:capture_coated"] },
+        { "id": "block", "on": ["well:capture_coated", "step:blocking"], "emits": ["well:blocked"] }
+      ]
+    },
+    {
+      "id": "binding",
+      "label": "항원 포획 · 검출항체 결합",
+      "rules": [
+        { "id": "bind_antigen", "on": ["well:blocked", "sample:analyte", "step:sample"], "emits": ["well:antigen_captured"] },
+        { "id": "bind_detection", "on": ["well:antigen_captured", "step:detection_ab"], "emits": ["well:enzyme_bound"] },
+        { "id": "heterophilic_bridge", "on": ["well:capture_coated", "sample:heterophilic_ab", "step:sample", "step:detection_ab"], "emits": ["well:enzyme_bound"] }
+      ],
+      "assumables": [
+        { "state": "sample:analyte", "role": "hypothesis", "carrier": "sample", "mechanism": "항원 포획" },
+        { "state": "sample:heterophilic_ab", "role": "alternative", "carrier": "sample", "mechanism": "이종친화항체가 두 항체를 직접 이음" }
+      ]
+    },
+    {
+      "id": "wash",
+      "label": "세척",
+      "rules": [
+        { "id": "residual_conjugate", "on": ["step:detection_ab", "process:wash_insufficient"], "emits": ["well:enzyme_bound"] }
+      ],
+      "assumables": [
+        { "state": "process:wash_insufficient", "role": "alternative", "carrier": "process", "mechanism": "세척 부족으로 남은 효소 결합 항체" }
+      ]
+    },
+    {
+      "id": "enzyme_color",
+      "label": "효소 발색 (HRP–TMB)",
+      "rules": [
+        { "id": "develop", "on": ["well:enzyme_bound", "step:substrate"], "emits": ["well:chromophore"] },
+        { "id": "substrate_autoxidation", "on": ["reagent:substrate_degraded", "step:substrate"], "emits": ["well:chromophore"] }
+      ],
+      "assumables": [
+        { "state": "reagent:substrate_degraded", "role": "alternative", "carrier": "reagent", "mechanism": "기질 자가 산화" }
+      ]
+    },
+    {
+      "id": "absorbance_readout",
+      "label": "흡광 판독",
+      "rules": [
+        { "id": "read", "on": ["well:chromophore"], "emits": ["readout:abs_high"] },
+        { "id": "optical_artifact", "on": ["well:optical_artifact"], "emits": ["readout:abs_high", "readout:ref_high"] }
+      ],
+      "assumables": [
+        { "state": "well:optical_artifact", "role": "alternative", "carrier": "read_wells", "mechanism": "광학 간섭(기포 · 긁힘 · 김서림)" }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "sample_well", "label": "시료 웰",
+      "given": ["plate:capture_ab", "step:blocking", "step:sample", "step:detection_ab", "step:substrate"],
+      "carriers": ["sample", "process", "reagent", "read_wells"], "reads": "readout:abs_high"
+    },
+    {
+      "id": "blank", "label": "공시험 (시료 대신 완충액)",
+      "given": ["plate:capture_ab", "step:blocking", "step:detection_ab", "step:substrate"],
+      "carriers": ["process", "reagent"], "reads": "readout:abs_high"
+    },
+    {
+      "id": "substrate_blank", "label": "기질만 (항체 없음)",
+      "given": ["step:substrate"],
+      "carriers": ["reagent"], "reads": "readout:abs_high"
+    },
+    {
+      "id": "reference_read", "label": "같은 웰을 기준 파장으로 읽기",
+      "given": ["plate:capture_ab", "step:blocking", "step:sample", "step:detection_ab", "step:substrate"],
+      "carriers": ["sample", "process", "reagent", "read_wells"], "reads": "readout:ref_high"
+    },
+    {
+      "id": "no_capture", "label": "포획항체 없는 웰",
+      "given": ["step:blocking", "step:sample", "step:detection_ab", "step:substrate"],
+      "carriers": ["sample", "process", "reagent"], "reads": "readout:abs_high"
+    },
+    {
+      "id": "heterophile_blocker", "label": "이종친화항체 차단 시약 첨가",
+      "given": ["plate:capture_ab", "step:blocking", "step:sample", "step:detection_ab", "step:substrate"],
+      "carriers": ["sample", "process", "reagent"], "blocks": ["heterophilic_bridge"], "reads": "readout:abs_high"
+    }
+  ],
+  "main": { "condition": "sample_well", "state": "readout:abs_high", "value": 1.20, "blank": 0.08, "sd": 0.02 },
+  "prereg": {
+    "hypothesis": ["sample:analyte"],
+    "alternatives": ["sample:heterophilic_ab", "process:wash_insufficient", "reagent:substrate_degraded", "well:optical_artifact"],
+    "conditions": ["blank", "substrate_blank", "reference_read", "no_capture", "heterophile_blocker"],
+    "risky": { "condition": "heterophile_blocker", "state": "readout:abs_high", "present": true }
+  }
+}
