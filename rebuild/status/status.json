@@ -13,7 +13,7 @@
       "rows": [
        [
         "저장소 파일 (관리 파일 제외)",
-        "1378 개 · 31623.9 KB"
+        "1381 개 · 31653.3 KB"
        ],
        [
         "입구 문서 1 곳 합",
@@ -25,7 +25,7 @@
        ],
        [
         "문서(.md, data·tests·rebuild 밖)",
-        "511 개 · 4214.9 KB"
+        "511 개 · 4219.5 KB"
        ],
        [
         "아직 분류하지 않은 문서",
@@ -33,7 +33,7 @@
        ],
        [
         "장부 단위",
-        "7288 (형식 오류 0)"
+        "7295 (형식 오류 0)"
        ],
        [
         "글뿐인 규칙 (rule · enforce text)",
@@ -53,7 +53,7 @@
        ],
        [
         "시험 (test·it) / 거부 말뭉치",
-        "586 / 28"
+        "594 / 28"
        ],
        [
         "번호 이름공간",
@@ -118,22 +118,22 @@
        [
         "rebuild",
         "38",
-        "6811.1"
+        "6816.3"
        ],
        [
         "docs",
         "472",
-        "3688.0"
+        "3693.6"
        ],
        [
         "(최상위)",
         "19",
-        "1038.3"
+        "1039.4"
        ],
        [
         "tests",
-        "122",
-        "873.9"
+        "124",
+        "881.3"
        ],
        [
         "workspace",
@@ -142,8 +142,8 @@
        ],
        [
         "judicial",
-        "38",
-        "671.1"
+        "39",
+        "681.2"
        ],
        [
         "attestations",
@@ -211,7 +211,7 @@
       "rows": [
        [
         "`rebuild/ledger/units.jsonl`",
-        "4687.0"
+        "4692.2"
        ],
        [
         "`data/fetched/consensus/uniprot/P04637.json`",
@@ -251,7 +251,7 @@
        ],
        [
         "`CHANGES.md`",
-        "368.7"
+        "369.7"
        ],
        [
         "`data/fetched/consensus/uniprot/P04439.json`",
@@ -290,12 +290,12 @@
         "188.8"
        ],
        [
-        "`data/assumptions.jsonl`",
-        "182.3"
+        "`docs/textbook/storage-map.json`",
+        "183.1"
        ],
        [
-        "`docs/textbook/storage-map.json`",
-        "181.0"
+        "`data/assumptions.jsonl`",
+        "182.3"
        ],
        [
         "`data/fetched/consensus/uniprot/P62877.json`",
@@ -368,8 +368,8 @@
        ],
        [
         "`CHANGES.md`",
-        "368.7",
-        "362",
+        "369.7",
+        "363",
         "",
         "분류됨 1"
        ],
@@ -3595,10 +3595,10 @@
        ],
        [
         "`docs/textbook/04-알고리즘.md`",
-        "74.6",
-        "385",
+        "76.7",
+        "395",
         "",
-        "분류됨 240"
+        "분류됨 247"
        ],
        [
         "`docs/textbook/05-상호작용.md`",
@@ -3630,8 +3630,8 @@
        ],
        [
         "`docs/textbook/90-부록-자동생성.md`",
-        "154.6",
-        "894",
+        "156.1",
+        "897",
         "",
         "생성물"
        ],
@@ -4176,6 +4176,10 @@
         "14"
        ],
        [
+        "`tests/assay_quant.test.mjs`",
+        "8"
+       ],
+       [
         "`tests/assays.test.mjs`",
         "4"
        ],
@@ -4431,7 +4435,7 @@
     "heading": null,
     "tables": [],
     "text": [
-     "장부 파일: units.jsonl · 단위 7288"
+     "장부 파일: units.jsonl · 단위 7295"
     ]
    },
    {
@@ -4479,10 +4483,10 @@
         "디벨롭 `develop`",
         "149",
         "43",
-        "706",
+        "713",
         "1560",
         "481",
-        "2939"
+        "2946"
        ],
        [
         "적분장 `field`",
@@ -4798,7 +4802,7 @@
        ],
        [
         "`docs/textbook/04-알고리즘.md`",
-        "240"
+        "247"
        ],
        [
         "`docs/textbook/05-상호작용.md`",
@@ -4894,7 +4898,7 @@
     "tables": [],
     "text": [
      "사본 단위(same_as) 324 · 사본이 있는 원래 단위 251 · 한 규칙이 적힌 곳 최대 11",
-     "매긴 방식: 판단 3057 · 휴리스틱 4231 (`by: heur` — 검토 전, 5 단계에서 규칙부터 다시 봄) · 수식 후보(EQ) 197"
+     "매긴 방식: 판단 3064 · 휴리스틱 4231 (`by: heur` — 검토 전, 5 단계에서 규칙부터 다시 봄) · 수식 후보(EQ) 197"
     ]
    },
    {
@@ -5194,7 +5198,7 @@
        ],
        [
         "`docs/textbook/04-알고리즘.md`",
-        "240",
+        "247",
         "없음"
        ],
        [
@@ -5568,7 +5572,7 @@
         "`^U\\d{4,}$`",
         "classification (rebuild PLAN §5)",
         "`rebuild/ledger/*.jsonl`",
-        "10668 · 7288 · 11",
+        "10675 · 7295 · 11",
         "—"
        ],
        [
@@ -5639,7 +5643,7 @@
         "계산 — CHANGES.md 의 행을 아래(가장 오래된 행)부터 센 순번. 행은 맨 위에 더하기만 하므로 번호가 바뀌지 않는다",
         "`CHANGES.md`",
         "94 · 40 · 2",
-        "355 · 없음 0"
+        "356 · 없음 0"
        ],
        [
         "`code_head`",
@@ -6023,7 +6027,7 @@
        [
         "공통 `common`",
         "395",
-        "8806.5"
+        "8817.3"
        ],
        [
         "정보 작성 `author`",
@@ -6037,8 +6041,8 @@
        ],
        [
         "디벨롭 `develop`",
-        "225",
-        "2805.5"
+        "228",
+        "2824.1"
        ],
        [
         "적분장 `field`",
@@ -6071,7 +6075,7 @@
         "`rebuild/**`",
         "common",
         "38",
-        "6811.1",
+        "6816.3",
         "재건 관리 — 모든 모드가 읽기만"
        ],
        [
@@ -6182,8 +6186,8 @@
        [
         "`judicial/**`",
         "develop",
-        "38",
-        "671.1",
+        "39",
+        "681.2",
         "사법부 코드"
        ],
        [
@@ -6287,8 +6291,8 @@
        [
         "`tests/**`",
         "develop",
-        "93",
-        "838.2",
+        "95",
+        "845.6",
         "시험"
        ],
        [
@@ -6316,7 +6320,7 @@
         "`docs/textbook/**`",
         "common",
         "12",
-        "537.1",
+        "542.8",
         "교과서 — 재건으로 읽기 모드가 대신할 글"
        ],
        [
@@ -6344,7 +6348,7 @@
         "`CHANGES.md`",
         "develop",
         "1",
-        "368.7",
+        "369.7",
         "변경 기록"
        ],
        [
@@ -10829,10 +10833,10 @@
        [
         "L2",
         "`code:judicial`",
-        "33",
+        "34",
         "24",
         "9",
-        "8"
+        "9"
        ],
        [
         "L2",
@@ -10861,10 +10865,10 @@
        [
         "L2",
         "`code:tests`",
-        "61",
+        "62",
         "27",
         "1",
-        "33"
+        "34"
        ],
        [
         "L2",
@@ -11038,21 +11042,21 @@
      }
     ],
     "text": [
-     "원본: `docs/textbook/storage-map.json`(구역·자리) · `rebuild/rules/rules.jsonl`(규칙의 where) · `rebuild/state/plans.jsonl`(열린 작업). 이름 하나로 적힌 자리(* 없는 것 212)만 센다. **연결 없음**은 결함이 아니라 후보다 — 닿는 규칙이나 계획이 있으면 where·결과에 경로를 적는다. 자리마다 자세히: `node rebuild/probe.mjs <파일>` · 새 파일: `node rebuild/probe.mjs --new`"
+     "원본: `docs/textbook/storage-map.json`(구역·자리) · `rebuild/rules/rules.jsonl`(규칙의 where) · `rebuild/state/plans.jsonl`(열린 작업). 이름 하나로 적힌 자리(* 없는 것 214)만 센다. **연결 없음**은 결함이 아니라 후보다 — 닿는 규칙이나 계획이 있으면 where·결과에 경로를 적는다. 자리마다 자세히: `node rebuild/probe.mjs <파일>` · 새 파일: `node rebuild/probe.mjs --new`"
     ]
    },
    {
-    "heading": "연결 없는 자리 (108)",
+    "heading": "연결 없는 자리 (110)",
     "tables": [],
     "text": [
      "- `code:compiler`: `compiler/obs_operator.js` · `compiler/detmath.js` · `compiler/tape.js`",
      "- `code:config`: `.gitignore` · `.mcp.json`",
      "- `code:core`: `scenarios.js` · `inbox.js`",
      "- `code:engine`: `engine/rng.js` · `engine/probe_pool.js` · `engine/probe_worker.js` · `engine/rust/src/engine.rs` · `engine/rust/src/detmath.rs` · `engine/rust/src/tape.rs` · `engine/rust/src/rng.rs` · `engine/rust/src/lib.rs` · `engine/rust/src/bin/fate_cli.rs` · `engine/rust/Cargo.toml` · `engine/rust/Cargo.lock` · `engine/rust/.gitignore` · `engine/rust/build.sh`",
-     "- `code:judicial`: `judicial/dependency.js` · `judicial/fault.js` · `judicial/engine_gap.js` · `judicial/stats.js` · `judicial/qual_graph.js` · `judicial/assay_circuit.js` · `judicial/claims.js` · `judicial/stiffness.js`",
+     "- `code:judicial`: `judicial/dependency.js` · `judicial/fault.js` · `judicial/engine_gap.js` · `judicial/stats.js` · `judicial/qual_graph.js` · `judicial/assay_circuit.js` · `judicial/assay_quant.js` · `judicial/claims.js` · `judicial/stiffness.js`",
      "- `code:mcp`: `mcp/run.mjs` · `mcp/kinetics_search.mjs`",
      "- `code:migration`: `migrations/010-v10-to-v12-values.js` · `migrations/002-id-map.json`",
-     "- `code:tests`: `tests/dictionary_seal.test.mjs` · `tests/enforcement_gaps.test.mjs` · `tests/transitions.test.mjs` · `tests/supervise.test.mjs` · `tests/supervise_report.test.mjs` · `tests/affected.test.mjs` · `tests/mcp_run.test.mjs` · `tests/mcp_config.test.mjs` · `tests/kinetics_search.test.mjs` · `tests/gap_schema.test.mjs` · `tests/retraction_propagation.test.mjs` · `tests/dose_slope.test.mjs` · `tests/qual_compare.test.mjs` · `tests/qual_graph.test.mjs` · `tests/assay_circuit.test.mjs` · `tests/qualitative.test.mjs` · `tests/engine_reference.test.mjs` · `tests/propensity.test.mjs` · `tests/engine_gap.test.mjs` · `tests/telomere.test.mjs` · `tests/clock.test.mjs` · `tests/bench_engine.js` · `tests/fingerprint.js` · `tests/detmath.test.mjs` · `tests/collection_audit.test.mjs` · `tests/conservation.test.mjs` · `tests/bench_index.js` · `tests/runbook.test.mjs` · `tests/fixtures/brenda/km-sample.xml` · `tests/fixtures/augment/README.md` · `tests/changes-draft.test.mjs` · `tests/merge-check.test.mjs` · `tests/plan-import-sources.test.mjs`",
+     "- `code:tests`: `tests/dictionary_seal.test.mjs` · `tests/enforcement_gaps.test.mjs` · `tests/transitions.test.mjs` · `tests/supervise.test.mjs` · `tests/supervise_report.test.mjs` · `tests/affected.test.mjs` · `tests/mcp_run.test.mjs` · `tests/mcp_config.test.mjs` · `tests/kinetics_search.test.mjs` · `tests/gap_schema.test.mjs` · `tests/retraction_propagation.test.mjs` · `tests/dose_slope.test.mjs` · `tests/qual_compare.test.mjs` · `tests/qual_graph.test.mjs` · `tests/assay_circuit.test.mjs` · `tests/assay_quant.test.mjs` · `tests/qualitative.test.mjs` · `tests/engine_reference.test.mjs` · `tests/propensity.test.mjs` · `tests/engine_gap.test.mjs` · `tests/telomere.test.mjs` · `tests/clock.test.mjs` · `tests/bench_engine.js` · `tests/fingerprint.js` · `tests/detmath.test.mjs` · `tests/collection_audit.test.mjs` · `tests/conservation.test.mjs` · `tests/bench_index.js` · `tests/runbook.test.mjs` · `tests/fixtures/brenda/km-sample.xml` · `tests/fixtures/augment/README.md` · `tests/changes-draft.test.mjs` · `tests/merge-check.test.mjs` · `tests/plan-import-sources.test.mjs`",
      "- `code:tools`: `viewer.html` · `rebuild/index.mjs` · `rebuild/read.mjs` · `rebuild/render.mjs` · `rebuild/regen.mjs` · `rebuild/plan-import.mjs` · `rebuild/changes-draft.mjs` · `rebuild/merge-check.mjs`",
      "- `doc:history`: `DESIGN-v4.md` · `FEATURES.md`",
      "- `doc:scenario`: `examples/scenarios/subjects.json`",

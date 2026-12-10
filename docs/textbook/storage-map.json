@@ -771,6 +771,22 @@
       ]
     },
     {
+      "path": "judicial/assay_quant.js",
+      "class": "law",
+      "format": "Node CommonJS",
+      "writer": "사람·AI (사용자 요청 시, 테스트 필수)",
+      "readers": "tests/assay_quant.test.mjs",
+      "interpret": "[사법] 측정법 정량 층(첫 판): 표준곡선 4PL 맞춤(Levenberg–Marquardt) · 표준 역산 회수율로 곡선 합격 판정(기준은 명세) · 바탕 평균 + k·sd 로 검출 한계 · 합격 표준의 최저·최고로 정량 범위 · 시료 신호 → 농도 ± 불확도(신호 sd ÷ 곡선 기울기). 판정 quantified · below_lod · below_lloq · above_uloq(외삽 금지) · curve_failed · no_instrument_error. attribute 가 논리회로 사다리 3 칸 미만이면 겉보기 농도로만 이름 붙임.",
+      "node": "JUDICIAL_ASSAY_QUANT",
+      "governance": "Judicial",
+      "refactor_strategy": "숫자가 무엇의 농도인지는 논리회로가 정한다 — 이 층은 이름을 붙이지 않는다. 합격 기준 · 단위 · 측정법 내용은 명세가 가지고 코드에 넣지 않는다. 곡선 모수 불확도 · 판 위치 효과 · 매트릭스 효과는 아직 없음(한계).",
+      "level": "L2",
+      "area": "code:judicial",
+      "write_keys": [
+        "session:develop"
+      ]
+    },
+    {
       "path": "judicial/claims.js",
       "class": "law",
       "format": "Node CommonJS",
@@ -2088,6 +2104,20 @@
       ]
     },
     {
+      "path": "tests/assay_quant.test.mjs",
+      "class": "verification",
+      "format": "node:test",
+      "writer": "사람·AI",
+      "readers": "node --test tests/*.test.mjs, CI",
+      "interpret": "측정법 정량 층 — 예시 ELISA 표준곡선과 합성 곡선으로: 4PL 모수 되찾기 · 역산 · 판정 다섯(정량 · 정량 하한 아래 · 검출 안 됨 · 범위 위 · 점근선 밖) · 점근선에서 불확도 커짐 · 기기 오차 없음 · 곡선 불합격 · 감소 곡선 · 논리회로 사다리로 겉보기/분석물 농도.",
+      "level": "L2",
+      "area": "code:tests",
+      "write_keys": [
+        "session:develop",
+        "session:field"
+      ]
+    },
+    {
       "path": "tests/claims.test.mjs",
       "class": "verification",
       "format": "node:test",
@@ -2776,8 +2806,8 @@
       "class": "verification",
       "format": "JSON",
       "writer": "사람·AI",
-      "readers": "tests/assay_circuit.test.mjs",
-      "interpret": "측정법 논리회로 시험용 예시 회로 명세(샌드위치 ELISA 등) — 데이터가 아니다(출처 · 판정 없음). 실제 측정법은 정보 작성 모드에서 출처와 함께.",
+      "readers": "tests/assay_circuit.test.mjs, tests/assay_quant.test.mjs",
+      "interpret": "측정법 논리회로 · 정량 층 시험용 예시 명세(샌드위치 ELISA 회로 · 합성 표준곡선) — 데이터가 아니다(출처 · 판정 없음). 실제 측정법은 정보 작성 모드에서 출처와 함께.",
       "level": "L2",
       "area": "code:tests",
       "write_keys": [
