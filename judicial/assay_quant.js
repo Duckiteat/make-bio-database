@@ -2,8 +2,8 @@
 //
 // 논리회로(judicial/assay_circuit.js)는 "이 신호를 낸 원인을 가를 수 있나" 까지다. 이 층은 그 신호를 숫자로 옮긴다:
 //   신호 → 표준곡선(4 모수 로지스틱, 4PL)의 역 → 농도 ± 불확도, 그리고 그 농도를 말해도 되는 범위인지.
-// 숫자가 무엇의 농도인지는 이 층이 정하지 않는다 — attribute 가 논리회로의 사다리 칸을 받아
-//   3 칸(좁힘) 미만이면 '겉보기 농도' 로만 이름 붙인다.
+// 숫자가 무엇의 농도인지는 이 층이 정하지 않는다 — 주장 판정 엔진(judicial/claim_graph.js)이
+//   경쟁 설명 · 추론 화살표와 함께 판정한다. 이 층의 결과는 그 엔진의 증거 · 기준 재료다.
 //
 // 모양 (영역 이름 · 합격 기준은 코드에 없다 — 명세가 가진다):
 //   표준   [{ conc, values: [신호…] }]                     conc 0 은 바탕(공시험) 표준
@@ -153,14 +153,27 @@ function curveSd(fit, y) {
   return Math.sqrt(Math.max(v, 0));
 }
 
-// 숫자에 이름 붙이기 — 논리회로가 원인을 좁혔을 때만 '분석물 농도'
-function attribute(q, circuitVerdict) {
-  const rung = circuitVerdict && Number.isInteger(circuitVerdict.rung) ? circuitVerdict.rung : 0;
-  if (q.verdict !== 'quantified') return { name: null, rung, why: q.why };
-  if (rung >= 3) return { name: 'analyte_concentration', rung, scope: circuitVerdict.scope, why: `사다리 ${rung} 칸 — 남은 조합이 모두 가설을 포함: 분석물 농도로 읽는다(등록된 대안 범위 안)` };
-  return { name: 'apparent_concentration', rung, remaining: (circuitVerdict && circuitVerdict.remaining || []).filter((r) => !r.with_hypothesis).map((r) => r.assumes), why: `사다리 ${rung} 칸 — 가설 없이도 신호를 내는 원인이 남음: 겉보기 농도` };
+// 문서 계산 규칙 — 계산만. 기준 충족(합격 구간)과 주장 판정은 따로 (claim_graph.criterion · judge)
+//   평균 · 기준값이 0 에 가깝거나 부적절하면 비율을 내지 않는다(null + why)
+function cv(values) {
+  if (!Array.isArray(values) || values.length < 2 || !values.every(finite)) return { value: null, why: '반복 둘 이상 필요' };
+  const m = mean(values);
+  if (!(Math.abs(m) > 0)) return { value: null, why: '평균이 0 — 비율을 쓰지 않음' };
+  return { value: (sdOf(values) / m) * 100, unit: '%' };
+}
+function relativeBias(measured, reference) {
+  if (!finite(measured) || !finite(reference) || !(reference > 0)) return { value: null, why: '기준값이 양수가 아님 — 상대 편향을 쓰지 않음' };
+  return { value: ((measured - reference) / reference) * 100, unit: '%' };
+}
+function spikeRecovery(after, before, added) {
+  if (![after, before, added].every(finite) || !(added > 0)) return { value: null, why: '첨가 농도가 양수가 아님 — 회수율을 쓰지 않음' };
+  return { value: ((after - before) / added) * 100, unit: '%' };
+}
+function dilutionCorrected(measured, factor) {
+  if (!finite(measured) || !finite(factor) || !(factor >= 1)) return { value: null, why: '희석 배율은 1 이상' };
+  return { value: measured * factor };
 }
 
 const round = (x) => (finite(x) ? Number(x.toPrecision(4)) : x);
 
-module.exports = { f4, inv4, fitCurve, calibrate, quantify, attribute };
+module.exports = { f4, inv4, fitCurve, calibrate, quantify, cv, relativeBias, spikeRecovery, dilutionCorrected };

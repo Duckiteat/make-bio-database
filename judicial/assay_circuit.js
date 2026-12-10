@@ -22,14 +22,15 @@
 //           → 3 좁힘(남은 T 가 모두 가설을 포함) → 4 범위가 명시된 지지(남은 T 가 가설 하나뿐 + 위험한 예측이 등록대로 맞음).
 //   하나만 남는 것은 지지의 충분조건이 아니다 — 판정은 언제나 등록된 대안 목록의 범위를 함께 낸다.
 //   이 회로는 '가를 수 있는 구조인가' 까지다. 효과의 크기와 인과 효과의 식별은 정량 모형의 몫이다.
+//   사다리 칸(rung)은 구분력을 보이는 보조 정보다 — 주장의 판정은 주장 판정 엔진(judicial/claim_graph.js)이 한다.
+//   그 엔진에 넘길 축은 따로 낸다: explanation(설명됨 · 미설명) · alternatives(가정별 { status: 배제 · 남음, needed }) · risky(위험한 예측의 결과).
+//   단조 논리라 '함께 작용하지 않음' 은 증명하지 못한다 — 차단 대조군에서 신호가 그대로인지는 정량 비교의 몫.
 // 쓰기·엔진 실행 없음. 입력만 읽는 순수 함수.
 'use strict';
 
 const MAX_ASSUMABLES = 16; // 2^16 부분집합 — 사법부 탐색 예산. 넘으면 판정하지 않고 드러낸다
 const ROLES = new Set(['hypothesis', 'alternative']);
 const RUNG_NAMES = ['등록', '신호', '후보 여럿', '좁힘', '범위가 명시된 지지'];
-// 주장 층 → 필요한 사다리 칸 (움직이는 바닥: 주장이 깊을수록 더 내려가야 한다)
-const CLAIM_RUNG = { readout: 1, observation: 1, effect: 3, mechanism: 4 };
 
 function fail(msg) { throw new Error(`assay_circuit: ${msg}`); }
 
@@ -93,20 +94,19 @@ function presentOf(o) {
 const key = (T) => [...T].sort().join(' + ') || '(없음)';
 const isSubset = (a, b) => [...a].every((x) => b.has(x));
 
-// 판정. main = 주 관찰 { condition, state, value, blank, sd } · claim = 'readout'|'observation'|'effect'|'mechanism'
-function judge(circuit, { conditions = [], main, observations = [], facts = {}, prereg = null, claim = 'effect' } = {}) {
+// 판정. main = 주 관찰 { condition, state, value, blank, sd }
+function judge(circuit, { conditions = [], main, observations = [], facts = {}, prereg = null } = {}) {
   const C = new Map(conditions.map((c) => [c.id, c]));
   const named = new Map(circuit.assumables.map((a) => [a.state, a]));
   const altNames = circuit.assumables.filter((a) => a.role === 'alternative').map((a) => a.mechanism || `(이름 없음: ${a.state})`);
   const out = {
-    claim: { level: claim, required_rung: CLAIM_RUNG[claim], met: false },
+    explanation: null, alternatives: {}, risky: null,
     rung: 0, rung_name: RUNG_NAMES[0], verdict: null, why: null,
     remaining: [], suggestions: [], exploratory: [],
     scope: { alternatives: altNames, unregistered_alternatives: [], note: '등록된 대안 목록 안의 판정 — 목록 밖 원인이 없다는 보장이 아니다. 효과의 크기와 인과 효과의 식별은 판정하지 않는다(구조만).' },
   };
-  if (!(claim in CLAIM_RUNG)) fail(`모르는 주장 층: ${claim}`);
   if (!main || !C.has(main.condition)) fail('주 관찰(main)의 조건이 조건 목록에 없음');
-  const done = (verdict, why) => { out.verdict = verdict; out.why = why; out.rung_name = RUNG_NAMES[out.rung]; out.claim.met = out.rung >= out.claim.required_rung; return out; };
+  const done = (verdict, why) => { out.verdict = verdict; out.why = why; out.rung_name = RUNG_NAMES[out.rung]; return out; };
 
   // 0 등록 — 등록하지 않은 조건의 관찰은 판정에 쓰지 않는다(탐색으로만 보임)
   if (!prereg || !Array.isArray(prereg.hypothesis) || !prereg.hypothesis.length) return done('not_registered', '사전 등록(가설 · 대안 · 대조군)이 없음 — 판정의 바닥이 없다');
@@ -149,6 +149,17 @@ function judge(circuit, { conditions = [], main, observations = [], facts = {}, 
     mechanisms: [...T].map((s) => named.get(s).mechanism || null),
   })).sort((a, b) => (key(a.assumes) < key(b.assumes) ? -1 : 1));
 
+  // 주장 판정 엔진에 넘길 축 — 판정(verdict)과 따로
+  out.explanation = minimal.length ? 'explained' : 'unexplained';
+  // excluded = 관찰과 일관된 어떤 조합에도 들어갈 수 없음(자료가 배제). open 이면서 needed false = 설명에 필요 없지만 함께 작용할 수는 있음
+  for (const a of circuit.assumables) {
+    const any = consistent.some((T) => T.has(a.state));
+    out.alternatives[a.state] = { status: !minimal.length || any ? 'open' : 'excluded', needed: minimal.some((T) => T.has(a.state)) };
+  }
+  if (prereg.risky) {
+    const hit = used.find((o) => o.condition === prereg.risky.condition && o.state === prereg.risky.state);
+    out.risky = { condition: prereg.risky.condition, observed: !!hit, matched: hit ? presentOf(hit).present === prereg.risky.present : null };
+  }
   if (!minimal.length) return done('unexplained', '등록된 가정의 어떤 조합으로도 관찰 전체를 재현하지 못함 — 미설명(발견 후보). 확정하지 않는다');
   const unnamed = out.remaining.filter((r) => r.mechanisms.includes(null));
   if (unnamed.length) return done('hold_unnamed', `이름 없는 대안이 남음: ${unnamed.map((r) => key(r.assumes)).join(' | ')} — 이름이 붙을 때까지 지지 판정 없음`);
@@ -178,4 +189,4 @@ function judge(circuit, { conditions = [], main, observations = [], facts = {}, 
   return done('supported_in_scope', `가설만 남고 위험한 예측(${rk.condition})이 등록대로 맞음 — 등록된 대안 ${altNames.length} 개 범위의 지지`);
 }
 
-module.exports = { compose, closure, derives, presentOf, judge, MAX_ASSUMABLES, RUNG_NAMES, CLAIM_RUNG };
+module.exports = { compose, closure, derives, presentOf, judge, MAX_ASSUMABLES, RUNG_NAMES };

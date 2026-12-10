@@ -1,0 +1,1130 @@
+{
+  "_note": "예시 — 기술설계서 06-01 v0.1(2026.12.11, 설계 초안)을 주장 판정 엔진의 명세로 옮김. 실측 · 키트 기준값 없음(문서에서도 미확정). 관계 · 충분성 · 영향 배치는 설계 초안의 해석으로, 검토 대상이다.",
+  "context": {
+    "source": "Bench Rehearsal 기술설계 06-01 v0.1",
+    "processes": [
+      {
+        "id": "P01",
+        "label": "채취",
+        "establishes": "시료가 정의된 대상을 반영"
+      },
+      {
+        "id": "P02",
+        "label": "보관",
+        "establishes": "표적 상태 유지"
+      },
+      {
+        "id": "P03",
+        "label": "전처리",
+        "establishes": "측정 적합 상태 확보"
+      },
+      {
+        "id": "P04",
+        "label": "희석",
+        "establishes": "희석 배율과 농도 관계"
+      },
+      {
+        "id": "P05",
+        "label": "코팅",
+        "establishes": "포획 항체 고정"
+      },
+      {
+        "id": "P06",
+        "label": "블로킹",
+        "establishes": "비특이 흡착 감소"
+      },
+      {
+        "id": "P07",
+        "label": "항원 포획",
+        "establishes": "표적과 포획 항체 결합"
+      },
+      {
+        "id": "P08",
+        "label": "세척",
+        "establishes": "미결합 물질 제거"
+      },
+      {
+        "id": "P09",
+        "label": "검출 항체",
+        "establishes": "포획 항원 인식"
+      },
+      {
+        "id": "P10",
+        "label": "효소 표지",
+        "establishes": "검출 복합체와 HRP 연결"
+      },
+      {
+        "id": "P11",
+        "label": "최종 세척",
+        "establishes": "잔류 효소 제거"
+      },
+      {
+        "id": "P12",
+        "label": "발색",
+        "establishes": "HRP에 의한 TMB 산화"
+      },
+      {
+        "id": "P13",
+        "label": "정지",
+        "establishes": "반응 종료 조건 통제"
+      },
+      {
+        "id": "P14",
+        "label": "광학 측정",
+        "establishes": "발색과 흡광도 연결"
+      },
+      {
+        "id": "P15",
+        "label": "표준곡선",
+        "establishes": "농도와 신호 관계 설정"
+      },
+      {
+        "id": "P16",
+        "label": "농도 환산",
+        "establishes": "신호에서 농도 추정"
+      },
+      {
+        "id": "P17",
+        "label": "비교",
+        "establishes": "시료 간 차이 평가"
+      }
+    ],
+    "circuit_map": {
+      "A:heterophilic": "sample:heterophilic_ab",
+      "A:wash_residue": "process:wash_insufficient",
+      "A:substrate_autoxidation": "reagent:substrate_degraded",
+      "A:optical_artifact": "well:optical_artifact"
+    }
+  },
+  "vocab": {
+    "effects": [
+      "produce",
+      "decrease",
+      "increase",
+      "nonlinear",
+      "random",
+      "systematic"
+    ]
+  },
+  "claims": [
+    {
+      "id": "C0",
+      "statement": "기록 추적 가능"
+    },
+    {
+      "id": "C1",
+      "statement": "흡광도 신뢰 가능"
+    },
+    {
+      "id": "C2",
+      "statement": "의도한 발색 반영"
+    },
+    {
+      "id": "C3",
+      "statement": "표적에 의한 신호 지지"
+    },
+    {
+      "id": "C3r",
+      "statement": "시험한 유사 항원 범위 안에서 표적에 의한 신호 지지",
+      "restricts": "C3"
+    },
+    {
+      "id": "C4",
+      "statement": "농도 추정 가능"
+    },
+    {
+      "id": "C5",
+      "statement": "시료 간 농도 차이"
+    },
+    {
+      "id": "C6",
+      "statement": "처리의 인과적 영향"
+    },
+    {
+      "id": "C7",
+      "statement": "특정 기전 지지"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "K:sample_id",
+      "label": "시료 식별",
+      "target": "ID, 채취 대상",
+      "establishes": "시료 추적 가능"
+    },
+    {
+      "id": "K:representativeness",
+      "label": "대표성",
+      "target": "채취 위치·시점·방법",
+      "establishes": "정의된 대상 반영"
+    },
+    {
+      "id": "K:stability",
+      "label": "안정성",
+      "target": "보관·동결해동 검증",
+      "establishes": "표적 유지"
+    },
+    {
+      "id": "K:pretreatment",
+      "label": "전처리",
+      "target": "추출·완충액 검증",
+      "establishes": "전처리 영향 평가"
+    },
+    {
+      "id": "K:dilution",
+      "label": "희석",
+      "target": "배율·희석 시험",
+      "establishes": "원농도 환산 가능"
+    },
+    {
+      "id": "K:matrix",
+      "label": "매트릭스",
+      "target": "혈청·혈장·배양액",
+      "establishes": "간섭 영향 평가"
+    },
+    {
+      "id": "K:capture_ab",
+      "label": "포획 항체",
+      "target": "표적·활성",
+      "establishes": "포획 가능"
+    },
+    {
+      "id": "K:coating",
+      "label": "코팅",
+      "target": "고정화 검증",
+      "establishes": "기능적 고정 가능"
+    },
+    {
+      "id": "K:blocking",
+      "label": "블로킹",
+      "target": "배경 대조군",
+      "establishes": "비특이 흡착 평가"
+    },
+    {
+      "id": "K:specificity",
+      "label": "특이성",
+      "target": "교차반응 시험",
+      "establishes": "시험 대상 구분"
+    },
+    {
+      "id": "K:antibody_pair",
+      "label": "항체 쌍",
+      "target": "에피토프·결합 간섭",
+      "establishes": "동시 인식 가능"
+    },
+    {
+      "id": "K:binding_conditions",
+      "label": "결합 조건",
+      "target": "시간·온도·pH",
+      "establishes": "검증 조건 충족"
+    },
+    {
+      "id": "K:wash",
+      "label": "세척",
+      "target": "세척 조건·배경",
+      "establishes": "잔류 영향 평가"
+    },
+    {
+      "id": "K:hook",
+      "label": "Hook effect",
+      "target": "고농도 희석 시험",
+      "establishes": "신호 역전 평가"
+    },
+    {
+      "id": "K:hrp",
+      "label": "HRP",
+      "target": "표지·활성 대조군",
+      "establishes": "발색 능력 평가"
+    },
+    {
+      "id": "K:tmb",
+      "label": "TMB",
+      "target": "보관·상태",
+      "establishes": "기질 적합성"
+    },
+    {
+      "id": "K:reaction_interference",
+      "label": "반응 간섭",
+      "target": "억제·산화환원 물질",
+      "establishes": "검토 간섭 평가"
+    },
+    {
+      "id": "K:timing",
+      "label": "시간",
+      "target": "웰 간 시간 편차",
+      "establishes": "발색 비교 가능"
+    },
+    {
+      "id": "K:stop",
+      "label": "정지",
+      "target": "정지액·시점",
+      "establishes": "종료 조건 통제"
+    },
+    {
+      "id": "K:background",
+      "label": "배경 발색",
+      "target": "음성·기질 대조군",
+      "establishes": "비표적 발색 평가"
+    },
+    {
+      "id": "K:wavelength",
+      "label": "파장",
+      "target": "측정 파장",
+      "establishes": "광학 조건 적합"
+    },
+    {
+      "id": "K:instrument_accuracy",
+      "label": "기기 정확성",
+      "target": "교정 기록",
+      "establishes": "편향 평가"
+    },
+    {
+      "id": "K:instrument_precision",
+      "label": "기기 정밀성",
+      "target": "반복 측정",
+      "establishes": "기기 변동 평가"
+    },
+    {
+      "id": "K:measuring_range",
+      "label": "측정 범위",
+      "target": "포화·응답 범위",
+      "establishes": "유효 범위 내 측정"
+    },
+    {
+      "id": "K:optical_interference",
+      "label": "광학 간섭",
+      "target": "기포·탁도·색상",
+      "establishes": "간섭 영향 평가"
+    },
+    {
+      "id": "K:position",
+      "label": "위치 편차",
+      "target": "위치별 QC",
+      "establishes": "플레이트 편향 평가"
+    },
+    {
+      "id": "K:read_time",
+      "label": "측정 시점",
+      "target": "정지 후 경과 시간",
+      "establishes": "시간 영향 평가"
+    },
+    {
+      "id": "K:reference_material",
+      "label": "표준물질",
+      "target": "정체성·농도",
+      "establishes": "환산 기준 적합"
+    },
+    {
+      "id": "K:standard_curve",
+      "label": "표준곡선",
+      "target": "4PL/5PL 등 모델",
+      "establishes": "신호-농도 관계 적합"
+    },
+    {
+      "id": "K:back_calculation",
+      "label": "잔차·역산",
+      "target": "표준 역산 농도",
+      "establishes": "환산 오차 평가"
+    },
+    {
+      "id": "K:lod",
+      "label": "LOD",
+      "target": "배경과 검출 성능",
+      "establishes": "검출 가능성"
+    },
+    {
+      "id": "K:quant_range",
+      "label": "LLOQ/ULOQ",
+      "target": "정확도·정밀도",
+      "establishes": "정량 가능 범위"
+    },
+    {
+      "id": "K:repeatability",
+      "label": "반복 정밀도",
+      "target": "CV",
+      "establishes": "반복 변동 평가"
+    },
+    {
+      "id": "K:accuracy",
+      "label": "정확도",
+      "target": "기준값 대비 편향",
+      "establishes": "농도 편향 평가"
+    },
+    {
+      "id": "K:spike_recovery",
+      "label": "Spike recovery",
+      "target": "첨가 표적 회수",
+      "establishes": "매트릭스 영향 평가"
+    },
+    {
+      "id": "K:parallelism",
+      "label": "Parallelism",
+      "target": "내인성 시료 연속 희석",
+      "establishes": "표준과 반응 비교"
+    },
+    {
+      "id": "K:dilution_linearity",
+      "label": "Dilution linearity",
+      "target": "희석 보정 농도",
+      "establishes": "희석 환산 적합"
+    },
+    {
+      "id": "K:inter_run",
+      "label": "실험 간 변동",
+      "target": "날짜·작업자·Lot",
+      "establishes": "조건 간 비교 가능"
+    },
+    {
+      "id": "K:comparison_design",
+      "label": "비교 설계",
+      "target": "표본·비교 설계·통계",
+      "establishes": "시료 간 농도 차이"
+    },
+    {
+      "id": "K:causal_design",
+      "label": "인과 설계",
+      "target": "별도 인과 설계",
+      "establishes": "처리의 인과적 영향"
+    },
+    {
+      "id": "K:mechanism_discrimination",
+      "label": "기전 구분",
+      "target": "기전 구분 증거",
+      "establishes": "특정 기전 지지"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E:sample_record",
+      "label": "시료 · 절차 기록 (LIMS 시료 ID · 작업 기록)"
+    },
+    {
+      "id": "E:od_main",
+      "label": "주 시료 흡광도 (반복 · 공시험 · 기기 sd)"
+    },
+    {
+      "id": "E:calibration_record",
+      "label": "판독기 교정 기록"
+    },
+    {
+      "id": "E:ref_read",
+      "label": "기준 파장 판독 — 광학 간섭 없음"
+    },
+    {
+      "id": "E:blank",
+      "label": "공시험 — 신호 없음"
+    },
+    {
+      "id": "E:substrate_blank",
+      "label": "기질만 — 신호 없음"
+    },
+    {
+      "id": "E:circuit_target",
+      "label": "논리회로 — 남은 조합이 모두 표적을 포함"
+    },
+    {
+      "id": "E:blocker_equal",
+      "label": "차단 시약 — 신호가 기기 오차 안에서 같음 (정량 비교)"
+    },
+    {
+      "id": "E:blocker_lost",
+      "label": "차단 시약 — 신호가 사라짐"
+    },
+    {
+      "id": "E:crossreact_panel",
+      "label": "유사 항원 패널 — 교차반응 없음 (시험한 항원만)"
+    },
+    {
+      "id": "E:hrp_control",
+      "label": "효소 활성 대조군 — 정상"
+    },
+    {
+      "id": "E:dilution_series",
+      "label": "연속 희석 — 신호 역전 없음"
+    },
+    {
+      "id": "E:spike",
+      "label": "첨가 회수 시험 결과"
+    },
+    {
+      "id": "E:curve_ok",
+      "label": "표준곡선 합격 (역산 회수율 · 정량 범위)"
+    },
+    {
+      "id": "E:quantified",
+      "label": "주 시료 정량 범위 안 · 불확도 있음"
+    },
+    {
+      "id": "E:parallelism",
+      "label": "내인성 시료 연속 희석이 표준과 평행"
+    },
+    {
+      "id": "E:position_qc",
+      "label": "위치별 QC 결과"
+    },
+    {
+      "id": "E:sample_background",
+      "label": "시료 배경 대조군 — 시료 색상 기여 없음"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "A:nonspecific_adsorption",
+      "label": "비특이 흡착",
+      "effects": [
+        "produce"
+      ],
+      "examined_by": "음성 대조군·블로킹 비교",
+      "computed_by": "record",
+      "mechanism": "비특이 흡착"
+    },
+    {
+      "id": "A:detection_nonspecific",
+      "label": "검출 항체 비특이 결합",
+      "effects": [
+        "produce"
+      ],
+      "examined_by": "항원 미포함 대조군",
+      "computed_by": "record",
+      "mechanism": "검출 항체 비특이 결합"
+    },
+    {
+      "id": "A:cross_reaction",
+      "label": "교차반응",
+      "effects": [
+        "produce"
+      ],
+      "examined_by": "유사 항원 시험",
+      "computed_by": "record",
+      "mechanism": "교차반응"
+    },
+    {
+      "id": "A:heterophilic",
+      "label": "이종친화성 항체",
+      "effects": [
+        "produce",
+        "increase"
+      ],
+      "examined_by": "차단제·다른 항체 쌍",
+      "computed_by": "logic",
+      "mechanism": "이종친화항체가 두 항체를 직접 이음"
+    },
+    {
+      "id": "A:hrp_loss",
+      "label": "HRP 활성 저하",
+      "effects": [
+        "decrease"
+      ],
+      "examined_by": "효소 활성 대조군",
+      "computed_by": "record",
+      "mechanism": "HRP 활성 저하"
+    },
+    {
+      "id": "A:sample_color",
+      "label": "시료 색상",
+      "effects": [
+        "increase"
+      ],
+      "examined_by": "시료 배경 대조군",
+      "computed_by": "record",
+      "mechanism": "시료 색상"
+    },
+    {
+      "id": "A:matrix",
+      "label": "매트릭스 효과",
+      "effects": [
+        "decrease",
+        "increase",
+        "nonlinear"
+      ],
+      "examined_by": "회수율·희석 시험",
+      "computed_by": "quant",
+      "mechanism": "매트릭스 효과"
+    },
+    {
+      "id": "A:hook",
+      "label": "Hook effect",
+      "effects": [
+        "decrease",
+        "nonlinear"
+      ],
+      "examined_by": "연속 희석",
+      "computed_by": "record",
+      "mechanism": "Hook effect"
+    },
+    {
+      "id": "A:target_degradation",
+      "label": "표적 분해",
+      "effects": [
+        "decrease"
+      ],
+      "examined_by": "안정성 시험",
+      "computed_by": "record",
+      "mechanism": "표적 분해"
+    },
+    {
+      "id": "A:position_bias",
+      "label": "위치 편향",
+      "effects": [
+        "systematic"
+      ],
+      "examined_by": "위치별 QC·무작위 배치",
+      "computed_by": "record",
+      "mechanism": "위치 편향"
+    },
+    {
+      "id": "A:instrument_error",
+      "label": "기기 오차",
+      "effects": [
+        "systematic",
+        "random"
+      ],
+      "examined_by": "교정·검증 기록",
+      "computed_by": "quant",
+      "mechanism": "기기 오차"
+    },
+    {
+      "id": "A:conversion_error",
+      "label": "환산 오류",
+      "effects": [
+        "nonlinear",
+        "systematic"
+      ],
+      "examined_by": "독립 QC·곡선 검토",
+      "computed_by": "quant",
+      "mechanism": "환산 오류"
+    },
+    {
+      "id": "A:wash_residue",
+      "label": "세척 부족 잔류",
+      "effects": [
+        "produce"
+      ],
+      "examined_by": "공시험",
+      "computed_by": "logic",
+      "mechanism": "세척 부족으로 남은 효소 결합 항체"
+    },
+    {
+      "id": "A:substrate_autoxidation",
+      "label": "기질 자가 산화",
+      "effects": [
+        "produce"
+      ],
+      "examined_by": "기질만 대조군",
+      "computed_by": "logic",
+      "mechanism": "기질 자가 산화"
+    },
+    {
+      "id": "A:optical_artifact",
+      "label": "광학 간섭",
+      "effects": [
+        "produce",
+        "increase"
+      ],
+      "examined_by": "기준 파장 판독",
+      "computed_by": "logic",
+      "mechanism": "광학 간섭(기포 · 긁힘 · 김서림)"
+    }
+  ],
+  "arrows": [
+    {
+      "id": "X1",
+      "from": [
+        "C1"
+      ],
+      "to": "C2",
+      "note": "흡광도가 HRP–TMB 발색을 반영"
+    },
+    {
+      "id": "X2",
+      "from": [
+        "C0",
+        "C2"
+      ],
+      "to": "C3",
+      "note": "추적되는 시료의 발색이 표적 결합에서 옴"
+    },
+    {
+      "id": "X3",
+      "from": [
+        "C1",
+        "C3"
+      ],
+      "to": "C4",
+      "note": "표적 신호를 표준곡선으로 농도로 옮김 — 시료의 표적이 표준과 같이 반응해야 함"
+    },
+    {
+      "id": "X4",
+      "from": [
+        "C4"
+      ],
+      "to": "C5",
+      "note": "농도 추정에서 시료 간 차이로"
+    },
+    {
+      "id": "X5",
+      "from": [
+        "C5"
+      ],
+      "to": "C6",
+      "note": "차이에서 처리의 인과로"
+    },
+    {
+      "id": "X6",
+      "from": [
+        "C3"
+      ],
+      "to": "C7",
+      "note": "표적 신호에서 기전으로"
+    }
+  ],
+  "relations": [
+    {
+      "id": "R01",
+      "type": "requires",
+      "from": "K:sample_id",
+      "to": "C0"
+    },
+    {
+      "id": "R02",
+      "type": "requires",
+      "from": "K:wavelength",
+      "to": "C1"
+    },
+    {
+      "id": "R03",
+      "type": "requires",
+      "from": "K:instrument_precision",
+      "to": "C1"
+    },
+    {
+      "id": "R04",
+      "type": "requires",
+      "from": "K:measuring_range",
+      "to": "C1"
+    },
+    {
+      "id": "R05",
+      "type": "requires",
+      "from": "K:stop",
+      "to": "C2"
+    },
+    {
+      "id": "R06",
+      "type": "requires",
+      "from": "K:read_time",
+      "to": "C2"
+    },
+    {
+      "id": "R07",
+      "type": "requires",
+      "from": "K:antibody_pair",
+      "to": "C3"
+    },
+    {
+      "id": "R08",
+      "type": "requires",
+      "from": "K:specificity",
+      "to": "C3"
+    },
+    {
+      "id": "R09",
+      "type": "requires",
+      "from": "K:standard_curve",
+      "to": "C4"
+    },
+    {
+      "id": "R10",
+      "type": "requires",
+      "from": "K:quant_range",
+      "to": "C4"
+    },
+    {
+      "id": "R11",
+      "type": "requires",
+      "from": "K:reference_material",
+      "to": "C4"
+    },
+    {
+      "id": "R12",
+      "type": "requires",
+      "from": "K:comparison_design",
+      "to": "C5"
+    },
+    {
+      "id": "R13",
+      "type": "requires",
+      "from": "K:causal_design",
+      "to": "C6"
+    },
+    {
+      "id": "R14",
+      "type": "requires",
+      "from": "K:mechanism_discrimination",
+      "to": "C7"
+    },
+    {
+      "id": "R15",
+      "type": "requires",
+      "from": "K:dilution_linearity",
+      "to": "X3"
+    },
+    {
+      "id": "R16",
+      "type": "supports",
+      "from": "E:sample_record",
+      "to": "C0"
+    },
+    {
+      "id": "R17",
+      "type": "supports",
+      "from": "E:od_main",
+      "to": "C1"
+    },
+    {
+      "id": "R18",
+      "type": "supports",
+      "from": "E:calibration_record",
+      "to": "C1"
+    },
+    {
+      "id": "R19",
+      "type": "supports",
+      "from": "E:blank",
+      "to": "C2"
+    },
+    {
+      "id": "R20",
+      "type": "supports",
+      "from": "E:substrate_blank",
+      "to": "C2"
+    },
+    {
+      "id": "R21",
+      "type": "supports",
+      "from": "E:ref_read",
+      "to": "X1"
+    },
+    {
+      "id": "R22",
+      "type": "supports",
+      "from": "E:circuit_target",
+      "to": "C3"
+    },
+    {
+      "id": "R23",
+      "type": "supports",
+      "from": "E:circuit_target",
+      "to": "C3r"
+    },
+    {
+      "id": "R24",
+      "type": "supports",
+      "from": "E:crossreact_panel",
+      "to": "C3r"
+    },
+    {
+      "id": "R25",
+      "type": "supports",
+      "from": "E:blank",
+      "to": "X2"
+    },
+    {
+      "id": "R26",
+      "type": "supports",
+      "from": "E:curve_ok",
+      "to": "C4"
+    },
+    {
+      "id": "R27",
+      "type": "supports",
+      "from": "E:quantified",
+      "to": "C4"
+    },
+    {
+      "id": "R28",
+      "type": "supports",
+      "from": "E:parallelism",
+      "to": "X3"
+    },
+    {
+      "id": "R29",
+      "type": "supports",
+      "from": "E:spike",
+      "to": "X3"
+    },
+    {
+      "id": "R30",
+      "type": "opposes",
+      "from": "E:blocker_lost",
+      "to": "C3"
+    },
+    {
+      "id": "R31",
+      "type": "discriminates",
+      "from": "E:blocker_equal",
+      "to": "A:heterophilic",
+      "sets": "excluded"
+    },
+    {
+      "id": "R32",
+      "type": "discriminates",
+      "from": "E:blocker_lost",
+      "to": "A:heterophilic",
+      "sets": "confirmed"
+    },
+    {
+      "id": "R33",
+      "type": "discriminates",
+      "from": "E:hrp_control",
+      "to": "A:hrp_loss",
+      "sets": "excluded"
+    },
+    {
+      "id": "R34",
+      "type": "discriminates",
+      "from": "E:dilution_series",
+      "to": "A:hook",
+      "sets": "excluded"
+    },
+    {
+      "id": "R35",
+      "type": "discriminates",
+      "from": "E:blank",
+      "to": "A:nonspecific_adsorption",
+      "sets": "excluded"
+    },
+    {
+      "id": "R36",
+      "type": "discriminates",
+      "from": "E:blank",
+      "to": "A:detection_nonspecific",
+      "sets": "excluded"
+    },
+    {
+      "id": "R37",
+      "type": "discriminates",
+      "from": "E:spike",
+      "to": "A:matrix",
+      "sets": "excluded"
+    },
+    {
+      "id": "R38",
+      "type": "discriminates",
+      "from": "E:calibration_record",
+      "to": "A:instrument_error",
+      "sets": "excluded"
+    },
+    {
+      "id": "R39",
+      "type": "discriminates",
+      "from": "E:curve_ok",
+      "to": "A:conversion_error",
+      "sets": "excluded"
+    },
+    {
+      "id": "R40",
+      "type": "discriminates",
+      "from": "E:position_qc",
+      "to": "A:position_bias",
+      "sets": "excluded"
+    },
+    {
+      "id": "R41",
+      "type": "limits",
+      "from": "E:crossreact_panel",
+      "to": "C3",
+      "scope": "시험한 유사 항원만 구분됨",
+      "original": "excluded",
+      "restricted": "C3r"
+    },
+    {
+      "id": "R42",
+      "type": "limits",
+      "from": "K:quant_range",
+      "to": "C4",
+      "scope": "합격 표준의 최저–최고 농도 안",
+      "original": "kept"
+    },
+    {
+      "id": "R43",
+      "type": "defeats",
+      "from": "K:instrument_accuracy",
+      "to": "E:od_main",
+      "when": "unmet",
+      "note": "교정 실패 → 흡광도 증거 자체가 무효"
+    },
+    {
+      "id": "R44",
+      "type": "defeats",
+      "from": "K:read_time",
+      "to": "R19",
+      "when": "unmet",
+      "note": "정지 후 측정 시점 이탈 → 공시험 비교가 C2 를 지지하는 관계만 무효 (공시험 증거는 다른 곳에서 유효)"
+    },
+    {
+      "id": "R45",
+      "type": "discriminates",
+      "from": "E:sample_background",
+      "to": "A:sample_color",
+      "sets": "excluded"
+    }
+  ],
+  "impacts": [
+    {
+      "alternative": "A:nonspecific_adsorption",
+      "target": "C3",
+      "mode": "blocks"
+    },
+    {
+      "alternative": "A:detection_nonspecific",
+      "target": "C3",
+      "mode": "blocks"
+    },
+    {
+      "alternative": "A:cross_reaction",
+      "target": "C3",
+      "mode": "blocks"
+    },
+    {
+      "alternative": "A:heterophilic",
+      "target": "C3",
+      "mode": "limits"
+    },
+    {
+      "alternative": "A:heterophilic",
+      "target": "C4",
+      "mode": "blocks"
+    },
+    {
+      "alternative": "A:hrp_loss",
+      "target": "C4",
+      "mode": "blocks"
+    },
+    {
+      "alternative": "A:sample_color",
+      "target": "C1",
+      "mode": "blocks"
+    },
+    {
+      "alternative": "A:matrix",
+      "target": "X3",
+      "mode": "blocks"
+    },
+    {
+      "alternative": "A:hook",
+      "target": "C4",
+      "mode": "blocks"
+    },
+    {
+      "alternative": "A:target_degradation",
+      "target": "C4",
+      "mode": "limits"
+    },
+    {
+      "alternative": "A:position_bias",
+      "target": "C5",
+      "mode": "blocks"
+    },
+    {
+      "alternative": "A:instrument_error",
+      "target": "C1",
+      "mode": "blocks"
+    },
+    {
+      "alternative": "A:conversion_error",
+      "target": "C4",
+      "mode": "blocks"
+    },
+    {
+      "alternative": "A:wash_residue",
+      "target": "C2",
+      "mode": "blocks"
+    },
+    {
+      "alternative": "A:substrate_autoxidation",
+      "target": "C2",
+      "mode": "blocks"
+    },
+    {
+      "alternative": "A:optical_artifact",
+      "target": "C1",
+      "mode": "blocks"
+    }
+  ],
+  "sufficiency": {
+    "C0": "E:sample_record",
+    "C1": {
+      "all": [
+        "E:od_main",
+        "E:calibration_record"
+      ]
+    },
+    "C2": {
+      "all": [
+        "E:blank",
+        "E:substrate_blank"
+      ]
+    },
+    "C3": "E:circuit_target",
+    "C3r": {
+      "all": [
+        "E:circuit_target",
+        "E:crossreact_panel"
+      ]
+    },
+    "C4": {
+      "all": [
+        "E:curve_ok",
+        "E:quantified"
+      ]
+    },
+    "X1": "E:ref_read",
+    "X2": "E:blank",
+    "X3": "E:parallelism"
+  },
+  "derivations": [
+    {
+      "claim": "C2",
+      "combine": "and",
+      "arrows": [
+        "X1"
+      ]
+    },
+    {
+      "claim": "C3",
+      "combine": "and",
+      "arrows": [
+        "X2"
+      ]
+    },
+    {
+      "claim": "C4",
+      "combine": "and",
+      "arrows": [
+        "X3"
+      ]
+    },
+    {
+      "claim": "C5",
+      "combine": "and",
+      "arrows": [
+        "X4"
+      ]
+    },
+    {
+      "claim": "C6",
+      "combine": "and",
+      "arrows": [
+        "X5"
+      ]
+    },
+    {
+      "claim": "C7",
+      "combine": "and",
+      "arrows": [
+        "X6"
+      ]
+    }
+  ]
+}

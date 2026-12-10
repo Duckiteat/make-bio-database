@@ -1,16 +1,16 @@
 // 측정법 정량 층 — judicial/assay_quant.js
 //   예시 표준곡선(tests/fixtures/assay_circuit/elisa-standard-curve.json)과 합성 곡선으로:
 //   4PL 맞춤 · 역산 · 검출 한계 · 정량 범위(외삽 금지) · 점근선 · 곡선 불합격 · 기기 오차 없음 · 감소 곡선 · 불확도가 점근선에서 커짐
-//   · 논리회로 사다리 칸으로 이름 붙이기(겉보기 농도 ↔ 분석물 농도)
+//   · 문서 계산 규칙(CV · 상대 편향 · 회수율 · 희석 보정)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const req = createRequire(import.meta.url);
-const Q = req('../judicial/assay_quant.js'), C = req('../judicial/assay_circuit.js');
+const Q = req('../judicial/assay_quant.js');
 const load = (f) => JSON.parse(readFileSync(new URL(`./fixtures/assay_circuit/${f}`, import.meta.url), 'utf8'));
-const FX = load('elisa-standard-curve.json'), CIR = load('elisa-sandwich.json');
+const FX = load('elisa-standard-curve.json');
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const near = (x, y, rel, msg) => assert.ok(Math.abs(x - y) <= rel * Math.abs(y), `${msg}: ${x} vs ${y}`);
 
@@ -83,25 +83,16 @@ test('감소 곡선(경쟁형) — 같은 식, 검출 한계는 아래 방향', 
   assert.equal(Q.quantify(cal, { values: [2.505, 2.499] }).verdict, 'below_lod');
 });
 
-test('이름 붙이기 — 논리회로가 원인을 못 가르면 겉보기 농도, 좁혔으면 분석물 농도', () => {
-  const q = Q.quantify(Q.calibrate(FX), FX.samples.main);
-  const circuit = C.compose(CIR.pieces, CIR.interactions);
-  const base = { conditions: CIR.conditions, main: CIR.main, prereg: CIR.prereg };
-  const r2 = C.judge(circuit, base);
-  const a2 = Q.attribute(q, r2);
-  assert.equal(a2.name, 'apparent_concentration');
-  assert.equal(a2.remaining.length, 4);
-  const full = [
-    { condition: 'blank', state: 'readout:abs_high', present: false },
-    { condition: 'substrate_blank', state: 'readout:abs_high', present: false },
-    { condition: 'reference_read', state: 'readout:ref_high', present: false },
-    { condition: 'heterophile_blocker', state: 'readout:abs_high', present: true },
-  ];
-  const a4 = Q.attribute(q, C.judge(circuit, Object.assign({ observations: full }, base)));
-  assert.equal(a4.name, 'analyte_concentration');
-  assert.match(a4.scope.note, /목록 밖/);
-  assert.equal(Q.attribute({ verdict: 'below_lod', why: 'x' }, r2).name, null);
-  assert.equal(Q.attribute(q, null).name, 'apparent_concentration', '논리회로 판정이 없으면 0 칸');
+test('문서 계산 규칙 — 계산만, 기준값 없음 · 쓰면 안 되는 비율은 null', () => {
+  near(Q.cv([10, 12, 11]).value, 9.0909, 1e-4, 'CV');
+  assert.equal(Q.cv([0, 0]).value, null);
+  near(Q.relativeBias(105, 100).value, 5, 1e-12, '상대 편향');
+  assert.equal(Q.relativeBias(5, 0).value, null);
+  near(Q.spikeRecovery(180, 91, 100).value, 89, 1e-12, '회수율');
+  assert.equal(Q.spikeRecovery(180, 91, 0).value, null);
+  assert.equal(Q.dilutionCorrected(91.3, 4).value, 365.2);
+  assert.equal(Q.dilutionCorrected(91.3, 0.5).value, null);
+  assert.equal(Q.attribute, undefined, '이름 붙이기는 주장 판정 엔진으로 옮김');
 });
 
 // 곡선 모수 불확도 — 공분산을 역산 농도로 옮긴 곡선 갈래

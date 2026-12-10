@@ -760,7 +760,7 @@
       "format": "Node CommonJS",
       "writer": "사람·AI (사용자 요청 시, 테스트 필수)",
       "readers": "tests/assay_circuit.test.mjs",
-      "interpret": "[사법] 측정법 논리회로 · 가설 검증 사다리(첫 판, 정성 구조만): 측정법을 단계 조각(규칙 on→emits · 숨은 원인 가정 hypothesis/alternative · 운반체)으로 조합(상호작용은 조각이 모두 있을 때만), 조건(주어진 상태 · 운반체 · 막는 규칙)마다 단조 닫힘으로 예측. 가정의 모든 부분집합 중 등록 관찰을 정확히 재현하는 극소 조합을 남겨 사다리 0 등록 · 1 신호(값−공시험 > k·sd) · 2 후보 여럿 · 3 좁힘 · 4 범위가 명시된 지지(가설만 남음 + 위험한 예측이 등록대로) · 보류(이름 없는 대안) · 미설명 · 판정 못 함(가정 상한). 남은 조합을 가르는 다음 대조군 제안. 사실(LIMS · QMS)은 가정을 고정.",
+      "interpret": "[사법] 측정법 논리회로 · 가설 검증 사다리(첫 판, 정성 구조만): 측정법을 단계 조각(규칙 on→emits · 숨은 원인 가정 hypothesis/alternative · 운반체)으로 조합(상호작용은 조각이 모두 있을 때만), 조건(주어진 상태 · 운반체 · 막는 규칙)마다 단조 닫힘으로 예측. 가정의 모든 부분집합 중 등록 관찰을 정확히 재현하는 극소 조합을 남겨 사다리 0 등록 · 1 신호(값−공시험 > k·sd) · 2 후보 여럿 · 3 좁힘 · 4 범위가 명시된 지지(가설만 남음 + 위험한 예측이 등록대로) · 보류(이름 없는 대안) · 미설명 · 판정 못 함(가정 상한). 남은 조합을 가르는 다음 대조군 제안. 사실(LIMS · QMS)은 가정을 고정. 사다리 칸은 구분력 보조 정보 — 주장 판정은 claim_graph 가 하고, 회로는 설명 상태 · 가정별 상태(배제 · 남음 · 필요) · 위험한 예측 결과를 넘긴다.",
       "node": "JUDICIAL_ASSAY_CIRCUIT",
       "governance": "Judicial",
       "refactor_strategy": "구조만 본다 — 효과 크기 · 인과 효과 식별은 정량 모형의 몫. 측정법 내용(조각 · 조건)은 명세가 가지고 코드에 영역 이름을 넣지 않는다. 가정 상한을 넘으면 판정하지 않고 드러낸다(조용히 자르지 않음). 판정은 언제나 등록된 대안 목록의 범위를 함께 낸다.",
@@ -776,10 +776,26 @@
       "format": "Node CommonJS",
       "writer": "사람·AI (사용자 요청 시, 테스트 필수)",
       "readers": "tests/assay_quant.test.mjs",
-      "interpret": "[사법] 측정법 정량 층(첫 판): 표준곡선 4PL 맞춤(Levenberg–Marquardt) · 표준 역산 회수율로 곡선 합격 판정(기준은 명세) · 바탕 평균 + k·sd 로 검출 한계 · 합격 표준의 최저·최고로 정량 범위 · 시료 신호 → 농도 ± 불확도(신호 갈래 = 신호 sd ÷ 곡선 기울기, 곡선 갈래 = 모수 공분산 s²·(JᵀJ)⁻¹ 을 역산 농도로 옮김, 제곱합). 판정 quantified · below_lod · below_lloq · above_uloq(외삽 금지) · curve_failed · no_instrument_error. attribute 가 논리회로 사다리 3 칸 미만이면 겉보기 농도로만 이름 붙임.",
+      "interpret": "[사법] 측정법 정량 층(첫 판): 표준곡선 4PL 맞춤(Levenberg–Marquardt) · 표준 역산 회수율로 곡선 합격 판정(기준은 명세) · 바탕 평균 + k·sd 로 검출 한계 · 합격 표준의 최저·최고로 정량 범위 · 시료 신호 → 농도 ± 불확도(신호 갈래 = 신호 sd ÷ 곡선 기울기, 곡선 갈래 = 모수 공분산 s²·(JᵀJ)⁻¹ 을 역산 농도로 옮김, 제곱합). 판정 quantified · below_lod · below_lloq · above_uloq(외삽 금지) · curve_failed · no_instrument_error. 계산 규칙 CV · 상대 편향 · 회수율 · 희석 보정(계산만 — 합격 여부와 주장 판정은 따로). 숫자의 이름은 주장 판정 엔진이 정함.",
       "node": "JUDICIAL_ASSAY_QUANT",
       "governance": "Judicial",
-      "refactor_strategy": "숫자가 무엇의 농도인지는 논리회로가 정한다 — 이 층은 이름을 붙이지 않는다. 합격 기준 · 단위 · 측정법 내용은 명세가 가지고 코드에 넣지 않는다. 곡선 갈래는 표준 세트 하나의 잔차로 추정해 그 자체가 흔들린다. 판 위치 효과 · 매트릭스 효과 · 희석 직선성은 아직 없음(한계).",
+      "refactor_strategy": "숫자가 무엇의 농도인지는 주장 판정 엔진(claim_graph)이 정한다 — 이 층은 이름을 붙이지 않는다. 합격 기준 · 단위 · 측정법 내용은 명세가 가지고 코드에 넣지 않는다. 곡선 갈래는 표준 세트 하나의 잔차로 추정해 그 자체가 흔들린다. 판 위치 효과 · 매트릭스 효과 · 희석 직선성은 아직 없음(한계).",
+      "level": "L2",
+      "area": "code:judicial",
+      "write_keys": [
+        "session:develop"
+      ]
+    },
+    {
+      "path": "judicial/claim_graph.js",
+      "class": "law",
+      "format": "Node CommonJS",
+      "writer": "사람·AI (사용자 요청 시, 테스트 필수)",
+      "readers": "tests/claim_graph.test.mjs",
+      "interpret": "[사법] 근거 및 주장 판정 엔진(첫 판): 실험 종류를 모르는 순수 판정 — 명세(주장 · 기준 · 증거 · 경쟁 설명 · 추론 화살표 · 관계 여섯 requires/supports/opposes/discriminates/limits/defeats · 영향 선언 · 충분성 식 · 유도 경로 and/or)와 기록(기준 충족 · 증거 있음/철회 · 엔진이 낸 경쟁 설명 상태 · 설명 상태)으로 증거 유효성 · 경쟁 설명 상태 · 노드 · 화살표 · 사슬 판정(상충 > 반박 > 분석 미충족 > 보류 > 지지)과 이유 전체를 낸다. 순환 추론 거부.",
+      "node": "JUDICIAL_CLAIM_GRAPH",
+      "governance": "Judicial",
+      "refactor_strategy": "근거 · 주장 판정 계층만 — 물리 · 구조 · 인과 · 상태 전이 관계를 섞지 않는다. 실험별 규칙은 명세에, 엔진에 넣지 않는다. 판정은 기록에서 매번 다시 계산(저장된 판정 없음). judicial/claims.js(PLAN-115, db 규칙 칸의 문헌 근거)와는 대상이 다른 별개 층.",
       "level": "L2",
       "area": "code:judicial",
       "write_keys": [
@@ -2095,7 +2111,7 @@
       "format": "node:test",
       "writer": "사람·AI",
       "readers": "node --test tests/*.test.mjs, CI",
-      "interpret": "측정법 논리회로 — 예시 ELISA 회로와 합성 회로로: 조합 · 상호작용 · 판독 조각 재사용 · 사다리 0–4 · 기기 오차가 판정을 바꿈 · 가르지 못하는 대조군 · 이름 없는 대안 보류 · 미설명 · 사실 고정 · 관찰 철회로 사다리 내려감 · 등록 밖 관찰은 탐색 · 주장 층 · 탐색 상한.",
+      "interpret": "측정법 논리회로 — 예시 ELISA 회로와 합성 회로로: 조합 · 상호작용 · 판독 조각 재사용 · 사다리 0–4 · 기기 오차가 판정을 바꿈 · 가르지 못하는 대조군 · 이름 없는 대안 보류 · 미설명 · 사실 고정 · 관찰 철회로 사다리 내려감 · 등록 밖 관찰은 탐색 · 엔진에 넘길 축(설명 상태 · 가정별 상태 · 위험한 예측) · 탐색 상한.",
       "level": "L2",
       "area": "code:tests",
       "write_keys": [
@@ -2109,7 +2125,21 @@
       "format": "node:test",
       "writer": "사람·AI",
       "readers": "node --test tests/*.test.mjs, CI",
-      "interpret": "측정법 정량 층 — 예시 ELISA 표준곡선과 합성 곡선으로: 4PL 모수 되찾기 · 곡선 모수 불확도(제곱합 · 흔들림 없으면 0 · 흩어짐 · 반복 수 · 몬테카를로 대조) · 역산 · 판정 다섯(정량 · 정량 하한 아래 · 검출 안 됨 · 범위 위 · 점근선 밖) · 점근선에서 불확도 커짐 · 기기 오차 없음 · 곡선 불합격 · 감소 곡선 · 논리회로 사다리로 겉보기/분석물 농도.",
+      "interpret": "측정법 정량 층 — 예시 ELISA 표준곡선과 합성 곡선으로: 4PL 모수 되찾기 · 곡선 모수 불확도(제곱합 · 흔들림 없으면 0 · 흩어짐 · 반복 수 · 몬테카를로 대조) · 역산 · 판정 다섯(정량 · 정량 하한 아래 · 검출 안 됨 · 범위 위 · 점근선 밖) · 점근선에서 불확도 커짐 · 기기 오차 없음 · 곡선 불합격 · 감소 곡선 · 계산 규칙(CV · 상대 편향 · 회수율 · 희석 보정).",
+      "level": "L2",
+      "area": "code:tests",
+      "write_keys": [
+        "session:develop",
+        "session:field"
+      ]
+    },
+    {
+      "path": "tests/claim_graph.test.mjs",
+      "class": "verification",
+      "format": "node:test",
+      "writer": "사람·AI",
+      "readers": "node --test tests/*.test.mjs, CI",
+      "interpret": "주장 판정 엔진 — ELISA 와 무관한 최소 명세로: 명세 검사 · 존재 ↔ 충분성 · 우선순위와 이유 보존 · 증거 무효화 ↔ 관계 무효화 · 범위 제한(원래 ↔ 좁힌 주장) · 닿지 않는 경쟁 설명 · 화살표 독립 · AND/OR · 철회는 의존한 것만 · 기준 값. 기술설계서 v0.1 ELISA 명세로: 전부 갖춤 · 평행성 없음 · 차단 시약 반박/상충 · 교정 실패 · 측정 시점 · 공시험 철회 · 미설명 + 보류 · 곡선 불합격.",
       "level": "L2",
       "area": "code:tests",
       "write_keys": [
@@ -2806,8 +2836,8 @@
       "class": "verification",
       "format": "JSON",
       "writer": "사람·AI",
-      "readers": "tests/assay_circuit.test.mjs, tests/assay_quant.test.mjs",
-      "interpret": "측정법 논리회로 · 정량 층 시험용 예시 명세(샌드위치 ELISA 회로 · 합성 표준곡선) — 데이터가 아니다(출처 · 판정 없음). 실제 측정법은 정보 작성 모드에서 출처와 함께.",
+      "readers": "tests/assay_circuit.test.mjs, tests/assay_quant.test.mjs, tests/claim_graph.test.mjs",
+      "interpret": "측정법 논리회로 · 정량 층 · 주장 판정 시험용 예시 명세(샌드위치 ELISA 회로 · 합성 표준곡선 · 기술설계서 06-01 v0.1 의 주장 명세) — 데이터가 아니다(출처 · 판정 · 키트 기준값 없음). 실제 측정법은 정보 작성 모드에서 출처와 함께.",
       "level": "L2",
       "area": "code:tests",
       "write_keys": [

@@ -78,6 +78,7 @@
 | `tests/bypass_scenarios.test.mjs` | 5 |
 | `tests/changes-draft.test.mjs` | 3 |
 | `tests/ci_zone.test.mjs` | 5 |
+| `tests/claim_graph.test.mjs` | 19 |
 | `tests/claims.test.mjs` | 9 |
 | `tests/clock.test.mjs` | 7 |
 | `tests/collection_audit.test.mjs` | 13 |

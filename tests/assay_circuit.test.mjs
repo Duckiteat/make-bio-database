@@ -1,7 +1,7 @@
 // 측정법 논리회로 · 가설 검증 사다리 — judicial/assay_circuit.js
 //   예시 회로(tests/fixtures/assay_circuit/elisa-sandwich.json, 샌드위치 ELISA)와 합성 회로로:
 //   조각 조합 · 상호작용 · 판독 조각 재사용 · 사다리 0–4 · 기기 오차 · 가르지 못하는 대조군 · 이름 없는 대안 · 미설명
-//   · 사실(LIMS) 고정 · 관찰 철회 · 등록 밖 관찰 · 주장 층 · 탐색 상한
+//   · 사실(LIMS) 고정 · 관찰 철회 · 등록 밖 관찰 · 엔진에 넘길 축 · 탐색 상한
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -134,11 +134,17 @@ test('등록 밖 관찰 — 판정에 쓰지 않고 탐색으로만 보인다', 
   assert.equal(r.rung, 2);
 });
 
-test('주장 층 — 같은 자료로 관찰 주장은 충족, 효과 주장은 미충족', () => {
-  assert.equal(run({ claim: 'observation' }).claim.met, true);
-  assert.equal(run({ claim: 'effect' }).claim.met, false);
-  assert.equal(run({ claim: 'mechanism', observations: FULL }).claim.met, true);
-  assert.throws(() => run({ claim: 'vibes' }), /주장 층/);
+test('엔진에 넘길 축 — 설명 상태 · 가정별 상태(배제 · 남음 · 필요) · 위험한 예측, 판정과 따로', () => {
+  const r = run({ observations: FULL });
+  assert.equal(r.explanation, 'explained');
+  assert.deepEqual(r.alternatives['process:wash_insufficient'], { status: 'excluded', needed: false });
+  assert.deepEqual(r.alternatives['sample:heterophilic_ab'], { status: 'open', needed: false }, '단조 논리는 함께 작용하지 않음을 증명하지 못한다');
+  assert.deepEqual(r.risky, { condition: 'heterophile_blocker', observed: true, matched: true });
+  const u = run({ observations: [obs('reference_read', true, 'readout:ref_high')], facts: { 'well:optical_artifact': false } });
+  assert.equal(u.explanation, 'unexplained');
+  assert.equal(u.alternatives['sample:analyte'].status, 'open');
+  assert.equal(run().risky.observed, false);
+  assert.equal(A.CLAIM_RUNG, undefined, '선형 주장 층은 판정 경로에서 빠짐');
 });
 
 test('탐색 상한 — 열린 가정이 상한을 넘으면 판정하지 않는다', () => {
