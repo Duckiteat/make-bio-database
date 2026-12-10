@@ -46,7 +46,7 @@
 | `docs/modes/field.md` | 1.7 | 32 |  | 생성물 |
 | `docs/modes/inspect.md` | 6.7 | 84 |  | 생성물 |
 | `docs/plan/ORDER.md` | 41.0 | 123 |  | 생성물 |
-| `docs/plan/assay.md` | 5.3 | 84 |  | 생성물 |
+| `docs/plan/assay.md` | 6.1 | 87 |  | 생성물 |
 | `docs/plan/build.md` | 62.5 | 555 |  | 생성물 |
 | `docs/plan/decisions/DEC-0001.md` | 1.0 | 12 |  | 생성물 |
 | `docs/plan/decisions/DEC-0002.md` | 0.9 | 11 |  | 생성물 |
@@ -141,6 +141,7 @@
 | `docs/plan/decisions/DEC-0099.md` | 1.4 | 12 |  | 생성물 |
 | `docs/plan/decisions/DEC-0100.md` | 1.7 | 12 |  | 생성물 |
 | `docs/plan/decisions/DEC-0101.md` | 1.6 | 11 |  | 생성물 |
+| `docs/plan/decisions/DEC-0102.md` | 1.8 | 11 |  | 생성물 |
 | `docs/plan/items/ASY-00.md` | 5.8 | 32 |  | 생성물 |
 | `docs/plan/items/ASY-01.md` | 1.5 | 22 |  | 생성물 |
 | `docs/plan/items/ASY-02.md` | 1.5 | 22 |  | 생성물 |
@@ -158,6 +159,7 @@
 | `docs/plan/items/ASY-14.md` | 3.2 | 27 |  | 생성물 |
 | `docs/plan/items/ASY-15.md` | 2.5 | 23 |  | 생성물 |
 | `docs/plan/items/ASY-16.md` | 1.5 | 21 |  | 생성물 |
+| `docs/plan/items/ASY-17.md` | 2.6 | 21 |  | 생성물 |
 | `docs/plan/items/PLAN-001.md` | 2.4 | 30 |  | 생성물 |
 | `docs/plan/items/PLAN-002.md` | 1.9 | 27 |  | 생성물 |
 | `docs/plan/items/PLAN-003.md` | 1.8 | 23 |  | 생성물 |

@@ -13,7 +13,7 @@
       "rows": [
        [
         "저장소 파일 (관리 파일 제외)",
-        "1384 개 · 31738.2 KB"
+        "1386 개 · 31749.1 KB"
        ],
        [
         "입구 문서 1 곳 합",
@@ -25,7 +25,7 @@
        ],
        [
         "문서(.md, data·tests·rebuild 밖)",
-        "511 개 · 4228.6 KB"
+        "513 개 · 4233.7 KB"
        ],
        [
         "아직 분류하지 않은 문서",
@@ -118,12 +118,12 @@
        [
         "rebuild",
         "38",
-        "6822.4"
+        "6828.1"
        ],
        [
         "docs",
-        "472",
-        "3703.1"
+        "474",
+        "3708.3"
        ],
        [
         "(최상위)",
@@ -231,11 +231,11 @@
        ],
        [
         "`rebuild/state/plan-log.jsonl`",
-        "498.4"
+        "500.3"
        ],
        [
         "`rebuild/state/plans.jsonl`",
-        "455.4"
+        "459.2"
        ],
        [
         "`data/fetched/consensus/uniprot/P61769.json`",
@@ -627,8 +627,8 @@
        ],
        [
         "`docs/plan/assay.md`",
-        "5.3",
-        "84",
+        "6.1",
+        "87",
         "",
         "생성물"
        ],
@@ -1291,6 +1291,13 @@
         "생성물"
        ],
        [
+        "`docs/plan/decisions/DEC-0102.md`",
+        "1.8",
+        "11",
+        "",
+        "생성물"
+       ],
+       [
         "`docs/plan/items/ASY-00.md`",
         "5.8",
         "32",
@@ -1405,6 +1412,13 @@
        [
         "`docs/plan/items/ASY-16.md`",
         "1.5",
+        "21",
+        "",
+        "생성물"
+       ],
+       [
+        "`docs/plan/items/ASY-17.md`",
+        "2.6",
         "21",
         "",
         "생성물"
@@ -5616,8 +5630,8 @@
         "`^DEC-\\d{4}$`",
         "rebuild 6c (계획 기록 — 결정, 순번)",
         "`rebuild/state/plans.jsonl`",
-        "4508 · 97 · 462",
-        "304 · 없음 4"
+        "4519 · 98 · 464",
+        "306 · 없음 4"
        ],
        [
         "`assay_stage`",
@@ -5627,7 +5641,7 @@
         "측정법 계획 (rebuild/state.mjs PLANS.assay — 단계 순번)",
         "`rebuild/state/plans.jsonl`",
         "0 · 0 · 0",
-        "304 · 없음 0"
+        "306 · 없음 0"
        ],
        [
         "`permission`",
@@ -5666,8 +5680,8 @@
         "`^PLAN-(?:\\d{3}[ap]?|H\\d{2})$`",
         "rebuild 6c (계획 기록 — 원래 순번에서 계산: 12A→a · 50′→p · (보류)→H)",
         "`rebuild/state/plans.jsonl`",
-        "6253 · 140 · 369",
-        "304 · 없음 5"
+        "6255 · 140 · 370",
+        "306 · 없음 5"
        ],
        [
         "`plan_stage`",
@@ -5677,7 +5691,7 @@
         "rebuild 6c (계획 기록 — 재건 단계 순번에서: 5a→05a · 0′→00p · 5b″→05bpp)",
         "`rebuild/state/plans.jsonl`",
         "1677 · 43 · 133",
-        "304 · 없음 1"
+        "306 · 없음 1"
        ],
        [
         "`plan_direction`",
@@ -5687,7 +5701,7 @@
         "rebuild 6c (계획 기록 — 나아갈 방향, 순번)",
         "`rebuild/state/plans.jsonl`",
         "103 · 12 · 19",
-        "304 · 없음 1"
+        "306 · 없음 1"
        ],
        [
         "`test`",
@@ -6030,8 +6044,8 @@
       "rows": [
        [
         "공통 `common`",
-        "395",
-        "8832.9"
+        "397",
+        "8843.8"
        ],
        [
         "정보 작성 `author`",
@@ -6079,7 +6093,7 @@
         "`rebuild/**`",
         "common",
         "38",
-        "6822.4",
+        "6828.1",
         "재건 관리 — 모든 모드가 읽기만"
        ],
        [
@@ -6337,8 +6351,8 @@
        [
         "`docs/**`",
         "common",
-        "310",
-        "996.7",
+        "312",
+        "1001.8",
         "안내 문서"
        ],
        [
@@ -10839,8 +10853,8 @@
         "`code:judicial`",
         "35",
         "24",
-        "9",
-        "10"
+        "10",
+        "9"
        ],
        [
         "L2",
@@ -11050,14 +11064,14 @@
     ]
    },
    {
-    "heading": "연결 없는 자리 (112)",
+    "heading": "연결 없는 자리 (111)",
     "tables": [],
     "text": [
      "- `code:compiler`: `compiler/obs_operator.js` · `compiler/detmath.js` · `compiler/tape.js`",
      "- `code:config`: `.gitignore` · `.mcp.json`",
      "- `code:core`: `scenarios.js` · `inbox.js`",
      "- `code:engine`: `engine/rng.js` · `engine/probe_pool.js` · `engine/probe_worker.js` · `engine/rust/src/engine.rs` · `engine/rust/src/detmath.rs` · `engine/rust/src/tape.rs` · `engine/rust/src/rng.rs` · `engine/rust/src/lib.rs` · `engine/rust/src/bin/fate_cli.rs` · `engine/rust/Cargo.toml` · `engine/rust/Cargo.lock` · `engine/rust/.gitignore` · `engine/rust/build.sh`",
-     "- `code:judicial`: `judicial/dependency.js` · `judicial/fault.js` · `judicial/engine_gap.js` · `judicial/stats.js` · `judicial/qual_graph.js` · `judicial/assay_circuit.js` · `judicial/assay_quant.js` · `judicial/claim_graph.js` · `judicial/claims.js` · `judicial/stiffness.js`",
+     "- `code:judicial`: `judicial/dependency.js` · `judicial/fault.js` · `judicial/engine_gap.js` · `judicial/stats.js` · `judicial/qual_graph.js` · `judicial/assay_circuit.js` · `judicial/assay_quant.js` · `judicial/claims.js` · `judicial/stiffness.js`",
      "- `code:mcp`: `mcp/run.mjs` · `mcp/kinetics_search.mjs`",
      "- `code:migration`: `migrations/010-v10-to-v12-values.js` · `migrations/002-id-map.json`",
      "- `code:tests`: `tests/dictionary_seal.test.mjs` · `tests/enforcement_gaps.test.mjs` · `tests/transitions.test.mjs` · `tests/supervise.test.mjs` · `tests/supervise_report.test.mjs` · `tests/affected.test.mjs` · `tests/mcp_run.test.mjs` · `tests/mcp_config.test.mjs` · `tests/kinetics_search.test.mjs` · `tests/gap_schema.test.mjs` · `tests/retraction_propagation.test.mjs` · `tests/dose_slope.test.mjs` · `tests/qual_compare.test.mjs` · `tests/qual_graph.test.mjs` · `tests/assay_circuit.test.mjs` · `tests/assay_quant.test.mjs` · `tests/claim_graph.test.mjs` · `tests/qualitative.test.mjs` · `tests/engine_reference.test.mjs` · `tests/propensity.test.mjs` · `tests/engine_gap.test.mjs` · `tests/telomere.test.mjs` · `tests/clock.test.mjs` · `tests/bench_engine.js` · `tests/fingerprint.js` · `tests/detmath.test.mjs` · `tests/collection_audit.test.mjs` · `tests/conservation.test.mjs` · `tests/bench_index.js` · `tests/runbook.test.mjs` · `tests/fixtures/brenda/km-sample.xml` · `tests/fixtures/augment/README.md` · `tests/changes-draft.test.mjs` · `tests/merge-check.test.mjs` · `tests/plan-import-sources.test.mjs`",
